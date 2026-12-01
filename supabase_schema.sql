@@ -103,6 +103,7 @@ select id, title, description, neighborhood, address, lat, lng, waste_type, seve
        workflow_stage, photo_before, photo_after, assigned_team, priority, clean_notes,
        cleaned_date, repeat_count, created_at, updated_at
 from public.reports;
+alter view public.report_public set (security_invoker = false);
 
 create or replace function public.current_role()
 returns text
