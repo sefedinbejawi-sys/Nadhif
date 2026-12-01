@@ -16,7 +16,7 @@ interface StatsOverviewProps {
   reports: WasteReport[];
   campaigns: Campaign[];
   onOpenReportModal: () => void;
-  onNavigateToTab: (tab: 'map' | 'municipality' | 'associations' | 'tracking') => void;
+  onNavigateToTab: (tab: 'map' | 'associations' | 'tracking') => void;
 }
 
 export function StatsOverview({

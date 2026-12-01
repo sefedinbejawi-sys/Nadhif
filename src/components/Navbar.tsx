@@ -1,7 +1,6 @@
 import { 
   MapPin, 
   PlusCircle, 
-  LayoutDashboard, 
   Users, 
   Search, 
   ShieldCheck, 
@@ -9,7 +8,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 
-export type ActiveTab = 'overview' | 'map' | 'municipality' | 'associations' | 'tracking';
+export type ActiveTab = 'overview' | 'map' | 'associations' | 'tracking';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -75,23 +74,6 @@ export function Navbar({
             </button>
 
             <button
-              onClick={() => onTabChange('municipality')}
-              className={`px-2.5 lg:px-3 py-2 rounded-xl transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 relative ${
-                activeTab === 'municipality' 
-                  ? 'text-emerald-700 bg-emerald-50 font-bold shadow-xs' 
-                  : 'hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              <span>لوحة البلدية</span>
-              {newReportsCount > 0 && (
-                <span className="text-[10px] font-bold bg-rose-500 text-white rounded-full px-1.5 py-0.2">
-                  {newReportsCount}
-                </span>
-              )}
-            </button>
-
-            <button
               onClick={() => onTabChange('associations')}
               className={`px-2.5 lg:px-3 py-2 rounded-xl transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                 activeTab === 'associations' 
@@ -131,6 +113,10 @@ export function Navbar({
               <PlusCircle className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">إبلاغ عن نقطة سوداء</span>
               <span className="sm:hidden">إبلاغ فوري</span>
+            </button>
+            <button onClick={() => { window.location.href = '/admin'; }} className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:border-emerald-300 hover:text-emerald-700 text-xs font-bold whitespace-nowrap">
+              <ShieldCheck className="w-4 h-4" />
+              <span>دخول الإدارة</span>
             </button>
           </div>
         </div>
@@ -180,19 +166,6 @@ export function Navbar({
           >
             <Users className="w-5 h-5" />
             <span className="text-[10px] tracking-tight mt-0.5">الجمعيات</span>
-          </button>
-
-          <button
-            onClick={() => onTabChange('municipality')}
-            className={`min-h-[48px] min-w-[48px] flex flex-col items-center justify-center transition-colors relative ${
-              activeTab === 'municipality' ? 'text-emerald-700 font-bold' : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <LayoutDashboard className="w-5 h-5" />
-            <span className="text-[10px] tracking-tight mt-0.5">البلدية</span>
-            {newReportsCount > 0 && (
-              <span className="absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-rose-500" />
-            )}
           </button>
 
         </div>

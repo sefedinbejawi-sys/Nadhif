@@ -3,7 +3,6 @@ import { Navbar, ActiveTab } from './components/Navbar';
 import { DemoBanner } from './components/DemoBanner';
 import { StatsOverview } from './components/StatsOverview';
 import { MapView } from './components/MapView';
-import { MunicipalityPortal } from './components/MunicipalityPortal';
 import { AssociationsSpace } from './components/AssociationsSpace';
 import { CitizenTracker } from './components/CitizenTracker';
 import { ReportModal } from './components/ReportModal';
@@ -19,7 +18,6 @@ import {
   fetchCampaigns,
   fetchReports,
   incrementReportRepeat,
-  updateReport,
 } from './lib/dataRepository';
 
 export default function App() {
@@ -81,18 +79,6 @@ export default function App() {
     const savedReport = await createReport(newReport);
     setReports(prev => [savedReport, ...prev]);
     setMyReportedIds(prev => [savedReport.id, ...prev.filter(id => id !== savedReport.id)]);
-  };
-
-  const handleUpdateReport = async (nextReport: WasteReport) => {
-    setOperationError(null);
-    if (demoMode) {
-      setReports(prev => prev.map(report => report.id === nextReport.id ? nextReport : report));
-      setSelectedReportForDetail(prev => prev?.id === nextReport.id ? nextReport : prev);
-      return;
-    }
-    const savedReport = await updateReport(nextReport);
-    setReports(prev => prev.map(report => report.id === savedReport.id ? savedReport : report));
-    setSelectedReportForDetail(prev => prev?.id === savedReport.id ? savedReport : prev);
   };
 
   const handleConfirmReportRepeat = async (reportId: string) => {
@@ -166,7 +152,6 @@ export default function App() {
         {isLoading && <div className="rounded-3xl bg-white p-10 text-center text-sm text-slate-500">جاري تحميل البيانات الرسمية...</div>}
         {isReady && activeTab === 'overview' && <StatsOverview reports={reports} campaigns={campaigns} onOpenReportModal={() => { setReportModalCoords(null); setIsReportModalOpen(true); }} onNavigateToTab={setActiveTab} />}
         {isReady && activeTab === 'map' && <div className="space-y-4"><div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><h1 className="text-xl font-extrabold text-slate-900">خريطة النقاط السوداء الحية - مدينة الوادي</h1><p className="text-xs text-slate-500">انقر على نقطة لمعاينتها أو حدد موقعاً جديداً للإبلاغ.</p></div><button onClick={() => { setReportModalCoords(null); setIsReportModalOpen(true); }} className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold self-start sm:self-auto">+ إبلاغ عن نقطة سوداء</button></div><MapView reports={reports} selectedReportId={selectedReportForDetail?.id || null} onSelectReport={setSelectedReportForDetail} onRequestReportAtLocation={handleRequestReportAtLocation} /></div>}
-        {isReady && activeTab === 'municipality' && <MunicipalityPortal reports={reports} onUpdateReport={async report => { try { await handleUpdateReport(report); } catch (error) { setOperationError(error instanceof Error ? error.message : 'تعذر حفظ التحديث.'); } }} onViewReportDetails={setSelectedReportForDetail} />}
         {isReady && activeTab === 'associations' && <AssociationsSpace campaigns={campaigns} onAddCampaign={async campaign => { try { await handleAddCampaign(campaign); } catch (error) { setOperationError(error instanceof Error ? error.message : 'تعذر حفظ الحملة.'); } }} onJoinCampaign={async campaignId => { try { await handleJoinCampaign(campaignId); } catch { /* Error is shown above. */ } }} />}
         {isReady && activeTab === 'tracking' && <CitizenTracker reports={reports} myReportedIds={myReportedIds} onSelectReport={setSelectedReportForDetail} onOpenReportModal={() => { setReportModalCoords(null); setIsReportModalOpen(true); }} />}
       </main>

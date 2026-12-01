@@ -18,11 +18,11 @@ import {
   ArrowUpDown
 } from 'lucide-react';
 import { WasteReport, ReportStatus } from '../types';
-import { STATUS_CONFIG, WASTE_TYPES_CONFIG, NEIGHBORHOODS, cleanAfter } from '../data/mockData';
+import { STATUS_CONFIG, WASTE_TYPES_CONFIG, NEIGHBORHOODS } from '../data/mockData';
 
 interface MunicipalityPortalProps {
   reports: WasteReport[];
-  onUpdateReport: (updatedReport: WasteReport) => void;
+  onUpdateReport: (updatedReport: WasteReport) => void | Promise<void>;
   onViewReportDetails: (report: WasteReport) => void;
 }
 
@@ -77,10 +77,10 @@ export function MunicipalityPortal({
     setAssignedTeam(report.assignedTeam || MUNICIPAL_TEAMS[0]);
     setPriority(report.priority || 'normal');
     setCleanNotes(report.cleanNotes || '');
-    setAttachAfterPhoto(Boolean(report.photoAfter) || true);
+    setAttachAfterPhoto(Boolean(report.photoAfter));
   };
 
-  const handleSaveEdit = (e: React.FormEvent) => {
+  const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingReport) return;
 
@@ -90,12 +90,12 @@ export function MunicipalityPortal({
       assignedTeam,
       priority,
       cleanNotes: newStatus === 'cleaned' ? (cleanNotes.trim() || 'تم رفع النفايات وتطهير النقطة السوداء بالكامل بواسطة شاحنات البلدية.') : editingReport.cleanNotes,
-      photoAfter: newStatus === 'cleaned' ? (editingReport.photoAfter || cleanAfter) : editingReport.photoAfter,
+      photoAfter: editingReport.photoAfter,
       cleanedDate: newStatus === 'cleaned' ? new Date().toISOString() : editingReport.cleanedDate,
       updatedAt: new Date().toISOString(),
     };
 
-    onUpdateReport(updated);
+    await onUpdateReport(updated);
     setEditingReport(null);
   };
 
@@ -543,12 +543,13 @@ export function MunicipalityPortal({
                   <div className="flex items-center justify-between text-xs text-emerald-900 bg-white p-2.5 rounded-xl border border-emerald-200">
                     <span className="flex items-center gap-1.5">
                       <Camera className="w-3.5 h-3.5 text-emerald-600" />
-                      إرفاق صورة بعد التنظيف (محاكاة التوثيق)
+                      الصورة بعد التنظيف تُحفظ عبر Storage عند تفعيل رفع الملفات
                     </span>
                     <input 
                       type="checkbox" 
                       checked={attachAfterPhoto} 
-                      onChange={(e) => setAttachAfterPhoto(e.target.checked)} 
+                      onChange={(e) => setAttachAfterPhoto(e.target.checked)}
+                      disabled
                       className="w-4 h-4 rounded text-emerald-600 accent-emerald-600 cursor-pointer"
                     />
                   </div>

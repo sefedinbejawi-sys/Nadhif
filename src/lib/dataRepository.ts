@@ -12,6 +12,7 @@ type ReportRow = {
   waste_type: WasteReport['wasteType'];
   severity: WasteReport['severity'];
   status: WasteReport['status'];
+  workflow_stage?: string;
   photo_before: string;
   photo_after: string | null;
   reporter_name?: string | null;
@@ -67,6 +68,14 @@ const reportFromRow = (row: ReportRow): WasteReport => ({
   updatedAt: row.updated_at,
 });
 
+const workflowStageForStatus: Record<WasteReport['status'], string> = {
+  new: 'received',
+  assigned: 'assigned',
+  in_progress: 'intervention_started',
+  cleaned: 'completion_documented',
+  rejected: 'rejected',
+};
+
 const campaignFromRow = (row: CampaignRow): Campaign => ({
   id: row.id,
   title: row.title,
@@ -96,6 +105,7 @@ const reportToRow = (report: WasteReport) => ({
   waste_type: report.wasteType,
   severity: report.severity,
   status: report.status,
+  workflow_stage: workflowStageForStatus[report.status],
   photo_before: report.photoBefore,
   photo_after: report.photoAfter || null,
   reporter_name: report.reporterName || null,
@@ -112,6 +122,12 @@ const reportToRow = (report: WasteReport) => ({
 export async function fetchReports(): Promise<WasteReport[]> {
   const { data, error } = await requireSupabase().from('report_public').select('*').order('created_at', { ascending: false });
   if (error) throw new Error(`تعذر تحميل البلاغات: ${error.message}`);
+  return (data as ReportRow[]).map(reportFromRow);
+}
+
+export async function fetchAdminReports(): Promise<WasteReport[]> {
+  const { data, error } = await requireSupabase().from('reports').select('*').order('created_at', { ascending: false });
+  if (error) throw new Error(`تعذر تحميل بلاغات الإدارة: ${error.message}`);
   return (data as ReportRow[]).map(reportFromRow);
 }
 
