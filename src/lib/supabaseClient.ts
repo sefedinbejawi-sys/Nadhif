@@ -1,23 +1,38 @@
-/**
- * Supabase client connector and mockable storage adapter.
- * For local testing and demo, automatically falls back to localStorage.
- * To activate live Supabase: add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.
- */
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-export const isSupabaseConfigured = Boolean(
-  import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY
-);
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+
+export const isSupabaseConfigured = Boolean(url && anonKey);
+
+export const supabase: SupabaseClient | null = isSupabaseConfigured
+  ? createClient(url!, anonKey!, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+      realtime: { params: { eventsPerSecond: 10 } },
+    })
+  : null;
 
 export interface SupabaseConfigStatus {
   isConfigured: boolean;
   url?: string;
-  storageMode: 'localStorage_demo' | 'live_supabase';
+  storageMode: 'unconfigured' | 'live_supabase';
+}
+
+export function requireSupabase(): SupabaseClient {
+  if (!supabase) {
+    throw new Error('Supabase غير مهيأ. أضف VITE_SUPABASE_URL و VITE_SUPABASE_ANON_KEY قبل تنفيذ العملية.');
+  }
+  return supabase;
 }
 
 export function getStorageStatus(): SupabaseConfigStatus {
   return {
-    isConfigured: isSupabaseConfigured,
-    url: import.meta.env.VITE_SUPABASE_URL || undefined,
-    storageMode: isSupabaseConfigured ? 'live_supabase' : 'localStorage_demo',
+    isConfigured: Boolean(supabase),
+    url: url || undefined,
+    storageMode: supabase ? 'live_supabase' : 'unconfigured',
   };
 }

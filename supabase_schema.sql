@@ -86,3 +86,20 @@ create policy "Allow public insert to volunteers" on public.volunteers for inser
 
 -- Storage bucket for photos (حاوية تخزين صور البلاغات قبل وبعد)
 -- insert into storage.buckets (id, name, public) values ('waste-evidence', 'waste-evidence', true);
+
+-- Atomic repeat confirmation used by the official repository.
+create or replace function public.increment_report_repeat(report_id_input text)
+returns public.reports
+language sql
+security definer
+set search_path = public
+as $$
+  update public.reports
+  set repeat_count = repeat_count + 1,
+      updated_at = now()
+  where id = report_id_input
+  returning *;
+$$;
+
+revoke all on function public.increment_report_repeat(text) from public;
+grant execute on function public.increment_report_repeat(text) to anon, authenticated;

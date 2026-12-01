@@ -66,10 +66,10 @@ export function SupabaseModal({ isOpen, onClose }: SupabaseModalProps) {
             <Server className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-bold text-xs sm:text-sm">
-                وضع التخزين الحالي: {status.isConfigured ? 'مرتبط بقاعدة بيانات Supabase حية' : 'تخزين محلي تفاعلي (LocalStorage Demo)'}
+                وضع مصدر البيانات: {status.isConfigured ? 'مرتبط بقاعدة بيانات Supabase حية' : 'غير مهيأ — لا توجد بيانات رسمية محملة'}
               </p>
               <p className="text-slate-600 text-[11px] leading-relaxed">
-                التطبيق مهيأ ومعزول بنمط Modular Architecture، وجميع البلاغات والحملات والتعديلات تُحفظ محلياً حالياً لضمان تجربة حية وفورية بدون الحاجة لإنشاء حساب خارجي أثناء العرض.
+                تمر عمليات الوضع الرسمي عبر Supabase فقط. عند غياب الإعدادات لا يعرض التطبيق بيانات تجريبية باعتبارها رسمية ولا يدّعي حفظ أي عملية؛ استخدم <span className="font-mono">?demo=1</span> للمعاينة البصرية فقط.
               </p>
             </div>
           </div>

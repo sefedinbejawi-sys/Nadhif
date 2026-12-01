@@ -21,7 +21,7 @@ import {
 interface ReportModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmitReport: (newReport: WasteReport) => void;
+  onSubmitReport: (newReport: WasteReport) => Promise<void>;
   initialCoords?: { lat: number; lng: number } | null;
 }
 
@@ -32,9 +32,10 @@ export function ReportModal({
   initialCoords,
 }: ReportModalProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const isDemo = new URLSearchParams(window.location.search).get('demo') === '1';
 
   // Form states
-  const [photoPreview, setPhotoPreview] = useState<string>(wasteDebris);
+  const [photoPreview, setPhotoPreview] = useState<string>(isDemo ? wasteDebris : '');
   const [neighborhood, setNeighborhood] = useState<string>(NEIGHBORHOODS[0]);
   const [address, setAddress] = useState<string>('');
   const [wasteType, setWasteType] = useState<WasteType>('household');
@@ -81,10 +82,14 @@ export function ReportModal({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!description.trim() && !address.trim()) {
       setErrorMsg('يرجى كتابة عنوان أو وصف مختصر لمكان النقطة السوداء');
+      return;
+    }
+    if (!photoPreview) {
+      setErrorMsg('يرجى إرفاق صورة حقيقية للنقطة السوداء قبل الإرسال');
       return;
     }
 
@@ -92,10 +97,9 @@ export function ReportModal({
     setIsSubmitting(true);
 
     // Generate unique Algerian report ID
-    const randomSuffix = Math.floor(100 + Math.random() * 900);
-    const reportId = `OUE-2026-${randomSuffix}`;
+    const reportId = `OUE-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
-    setTimeout(() => {
+    try {
       const newReport: WasteReport = {
         id: reportId,
         title: `${WASTE_TYPES_CONFIG[wasteType]?.label || 'نقطة سوداء'} بـ ${neighborhood}`,
@@ -115,10 +119,13 @@ export function ReportModal({
         repeatCount: 1,
       };
 
-      onSubmitReport(newReport);
+      await onSubmitReport(newReport);
       setIsSubmitting(false);
       setSubmittedReport(newReport);
-    }, 700);
+    } catch (error) {
+      setIsSubmitting(false);
+      setErrorMsg(error instanceof Error ? error.message : 'تعذر حفظ البلاغ. لم يتم تأكيد العملية.');
+    }
   };
 
   const handleResetAndClose = () => {
@@ -211,11 +218,11 @@ export function ReportModal({
               </label>
               
               <div className="relative rounded-2xl overflow-hidden border-2 border-dashed border-slate-200 bg-slate-50 aspect-video flex flex-col items-center justify-center group hover:border-emerald-400 transition-colors">
-                <img 
-                  src={photoPreview} 
-                  alt="معاينة النفايات" 
-                  className="w-full h-full object-cover"
-                />
+                {photoPreview ? (
+                  <img src={photoPreview} alt="معاينة النفايات" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="p-5 text-center text-xs text-slate-500">لم تُرفق صورة بعد. اختر صورة من الجهاز لتوثيق البلاغ.</div>
+                )}
                 
                 <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                   <button

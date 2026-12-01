@@ -20,18 +20,20 @@ export function DemoBanner({ onResetData, onOpenSupabaseModal }: DemoBannerProps
     setTimeout(() => setResetDone(false), 2500);
   };
 
+  const isDemo = new URLSearchParams(window.location.search).get('demo') === '1';
+
   return (
-    <aside aria-label="شريط تنبيه البيئة التجريبية" className="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-white text-[11px] sm:text-xs py-2 px-3 sm:px-6 border-b border-emerald-800/40">
+    <aside aria-label="حالة مصدر البيانات" className="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-white text-[11px] sm:text-xs py-2 px-3 sm:px-6 border-b border-emerald-800/40">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <span className="bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded text-[10px] sm:text-[11px] border border-emerald-500/30 shrink-0">
-            نسخة تجريبية
+            {isDemo ? 'وضع عرض' : status.isConfigured ? 'وضع رسمي' : 'غير مهيأ'}
           </span>
           <span className="text-slate-200 hidden md:inline truncate">
-            منصة محاكاة مكافحة النقاط السوداء لبلدية الوادي، الجزائر · البيانات الحالية تفاعلية وتُحفظ محلياً
+            {isDemo ? 'بيانات العرض ليست بيانات بلدية رسمية ولا تُحفظ كمصدر معتمد.' : status.isConfigured ? 'المصدر الرسمي: Supabase PostgreSQL.' : 'المصدر الرسمي غير مهيأ؛ لا توجد بيانات بلدية محملة.'}
           </span>
           <span className="text-slate-200 md:hidden truncate">
-            محاكاة نظافة مدينة الوادي
+            {isDemo ? 'معاينة فقط · ?demo=1' : status.isConfigured ? 'بيانات رسمية عبر Supabase' : 'يلزم إعداد Supabase'}
           </span>
         </div>
 
@@ -39,17 +41,17 @@ export function DemoBanner({ onResetData, onOpenSupabaseModal }: DemoBannerProps
           {resetDone ? (
             <span className="flex items-center gap-1 text-emerald-300 font-medium text-[11px]">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              <span>تمت الاستعادة</span>
+              <span>{isDemo ? 'تمت إعادة العرض' : 'لا توجد عملية رسمية'}</span>
             </span>
           ) : (
             <button
               onClick={handleReset}
               className="min-h-[30px] flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 transition-colors text-[10px] sm:text-[11px]"
-              title="إعادة تعيين البلاغات والحملات للوضع الافتراضي"
+              title={isDemo ? 'إعادة بيانات العرض فقط' : 'لا يمكن إعادة ضبط البيانات الرسمية من هذا الزر'}
             >
               <RotateCcw className="w-3 h-3 shrink-0" />
-              <span className="hidden sm:inline">إعادة ضبط البيانات</span>
-              <span className="sm:hidden">إعادة ضبط</span>
+              <span className="hidden sm:inline">{isDemo ? 'إعادة بيانات العرض' : 'إعادة ضبط العرض'}</span>
+              <span className="sm:hidden">{isDemo ? 'إعادة العرض' : 'العرض'}</span>
             </button>
           )}
 
