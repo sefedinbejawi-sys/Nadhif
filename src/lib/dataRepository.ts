@@ -14,8 +14,8 @@ type ReportRow = {
   status: WasteReport['status'];
   photo_before: string;
   photo_after: string | null;
-  reporter_name: string | null;
-  reporter_phone: string | null;
+  reporter_name?: string | null;
+  reporter_phone?: string | null;
   assigned_team: string | null;
   priority: WasteReport['priority'] | null;
   clean_notes: string | null;
@@ -110,7 +110,7 @@ const reportToRow = (report: WasteReport) => ({
 });
 
 export async function fetchReports(): Promise<WasteReport[]> {
-  const { data, error } = await requireSupabase().from('reports').select('*').order('created_at', { ascending: false });
+  const { data, error } = await requireSupabase().from('report_public').select('*').order('created_at', { ascending: false });
   if (error) throw new Error(`تعذر تحميل البلاغات: ${error.message}`);
   return (data as ReportRow[]).map(reportFromRow);
 }
@@ -122,9 +122,11 @@ export async function fetchCampaigns(): Promise<Campaign[]> {
 }
 
 export async function createReport(report: WasteReport): Promise<WasteReport> {
-  const { data, error } = await requireSupabase().from('reports').insert(reportToRow(report)).select('*').single();
+  const client = requireSupabase();
+  const { error } = await client.from('reports').insert(reportToRow(report));
   if (error) throw new Error(`تعذر حفظ البلاغ: ${error.message}`);
-  if (!data) throw new Error('لم يُرجع الخادم البلاغ المحفوظ. لم يتم تأكيد العملية.');
+  const { data, error: readError } = await client.from('report_public').select('*').eq('id', report.id).single();
+  if (readError || !data) throw new Error(`تم الحفظ لكن تعذر تأكيد البلاغ من المصدر الرسمي: ${readError?.message || 'لا توجد نتيجة'}`);
   return reportFromRow(data as ReportRow);
 }
 
