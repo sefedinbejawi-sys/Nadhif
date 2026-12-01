@@ -1,0 +1,6 @@
+{
+  "name": "مدينتي نظيفة | Ma Ville Propre - الوادي",
+  "description": "منصة رقمية مجتمعية وتشاركية لمكافحة النقاط السوداء وتراكم القمامة في مدينة الوادي بالجزائر",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
