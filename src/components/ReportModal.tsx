@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { 
   X, 
   Camera, 
@@ -32,6 +32,8 @@ export function ReportModal({
   initialCoords,
 }: ReportModalProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraVideoRef = useRef<HTMLVideoElement>(null);
+  const cameraStreamRef = useRef<MediaStream | null>(null);
   const isDemo = new URLSearchParams(window.location.search).get('demo') === '1';
 
   // Form states
@@ -50,6 +52,25 @@ export function ReportModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedReport, setSubmittedReport] = useState<WasteReport | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+
+  const stopCamera = () => {
+    cameraStreamRef.current?.getTracks().forEach(track => track.stop());
+    cameraStreamRef.current = null;
+    setIsCameraOpen(false);
+  };
+
+  useEffect(() => () => {
+    cameraStreamRef.current?.getTracks().forEach(track => track.stop());
+  }, []);
+
+  useEffect(() => {
+    if (isCameraOpen && cameraVideoRef.current && cameraStreamRef.current) {
+      cameraVideoRef.current.srcObject = cameraStreamRef.current;
+      void cameraVideoRef.current.play();
+    }
+  }, [isCameraOpen]);
 
   if (!isOpen) return null;
 
@@ -65,6 +86,41 @@ export function ReportModal({
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleOpenCamera = async () => {
+    setCameraError(null);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError('الكاميرا المباشرة غير مدعومة. استخدم اختيار صورة من الجهاز.');
+      return;
+    }
+
+    try {
+      stopCamera();
+      cameraStreamRef.current = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false,
+      });
+      setIsCameraOpen(true);
+    } catch {
+      setCameraError('تعذر فتح الكاميرا. اسمح بالوصول إليها من إعدادات المتصفح أو استخدم رفع صورة.');
+    }
+  };
+
+  const handleCaptureCamera = () => {
+    const video = cameraVideoRef.current;
+    if (!video || video.videoWidth === 0 || video.videoHeight === 0) {
+      setCameraError('انتظر لحظة حتى تظهر معاينة الكاميرا ثم حاول الالتقاط مجدداً.');
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d')?.drawImage(video, 0, 0, canvas.width, canvas.height);
+    setPhotoPreview(canvas.toDataURL('image/jpeg', 0.86));
+    setCameraError(null);
+    stopCamera();
   };
 
   // Quick GPS Grab
@@ -129,6 +185,7 @@ export function ReportModal({
   };
 
   const handleResetAndClose = () => {
+    stopCamera();
     setSubmittedReport(null);
     setDescription('');
     setAddress('');
@@ -217,21 +274,46 @@ export function ReportModal({
                 صورة النقطة السوداء (توثيق الحالة) *
               </label>
               
-              <div className="relative rounded-2xl overflow-hidden border-2 border-dashed border-slate-200 bg-slate-50 aspect-video flex flex-col items-center justify-center group hover:border-emerald-400 transition-colors">
+              {isCameraOpen ? (
+                <div className="space-y-2">
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-emerald-400 bg-slate-950 aspect-video">
+                    <video
+                      ref={cameraVideoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      className="w-full h-full object-cover"
+                      aria-label="معاينة الكاميرا"
+                    />
+                    <span className="absolute top-2 right-2 rounded-full bg-rose-600 px-2 py-1 text-[10px] font-bold text-white">كاميرا مباشرة</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" onClick={handleCaptureCamera} className="min-h-[42px] rounded-xl bg-emerald-600 text-xs font-bold text-white hover:bg-emerald-700 flex items-center justify-center gap-1.5">
+                      <Camera className="w-4 h-4" /> التقاط الصورة
+                    </button>
+                    <button type="button" onClick={stopCamera} className="min-h-[42px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50">
+                      إلغاء
+                    </button>
+                  </div>
+                </div>
+              ) : <div className="relative rounded-2xl overflow-hidden border-2 border-dashed border-slate-200 bg-slate-50 aspect-video flex flex-col items-center justify-center group hover:border-emerald-400 transition-colors">
                 {photoPreview ? (
                   <img src={photoPreview} alt="معاينة النفايات" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="p-5 text-center text-xs text-slate-500">لم تُرفق صورة بعد. اختر صورة من الجهاز لتوثيق البلاغ.</div>
+                  <div className="p-5 text-center text-xs text-slate-500">لم تُرفق صورة بعد. افتح الكاميرا أو اختر صورة من الجهاز لتوثيق البلاغ.</div>
                 )}
                 
                 <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={handleOpenCamera}
                     className="min-h-[38px] px-3.5 py-1.5 bg-white text-slate-900 text-xs font-bold rounded-xl shadow flex items-center gap-1.5 hover:bg-slate-100"
                   >
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>رفع صورة من جهازك</span>
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>فتح الكاميرا</span>
+                  </button>
+                  <button type="button" onClick={() => fileInputRef.current?.click()} className="min-h-[38px] px-3.5 py-1.5 bg-white text-slate-900 text-xs font-bold rounded-xl shadow flex items-center gap-1.5 hover:bg-slate-100">
+                    <Upload className="w-3.5 h-3.5" /> رفع من الجهاز
                   </button>
                 </div>
 
@@ -239,19 +321,35 @@ export function ReportModal({
                   <span>صورة مرفقة للتحقق</span>
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={handleOpenCamera}
                     className="text-emerald-300 font-bold hover:underline flex items-center gap-1"
                   >
                     <Camera className="w-3.5 h-3.5" />
-                    تغيير الصورة
+                    {photoPreview ? 'تغيير الصورة' : 'فتح الكاميرا'}
                   </button>
                 </div>
-              </div>
+              </div>}
+
+              {!isCameraOpen && cameraError && (
+                <p className="mt-2 text-[11px] text-rose-600" role="alert">{cameraError}</p>
+              )}
+
+              {!isCameraOpen && (
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <button type="button" onClick={handleOpenCamera} className="min-h-[40px] rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-100">
+                    <Camera className="w-4 h-4" /> تصوير مباشر
+                  </button>
+                  <button type="button" onClick={() => fileInputRef.current?.click()} className="min-h-[40px] rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-50">
+                    <Upload className="w-4 h-4" /> اختيار من الجهاز
+                  </button>
+                </div>
+              )}
 
               <input 
                 ref={fileInputRef}
                 type="file" 
                 accept="image/*" 
+                capture="environment"
                 className="hidden" 
                 onChange={handleFileChange} 
               />
