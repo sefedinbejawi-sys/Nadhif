@@ -273,11 +273,13 @@ where id = 'waste-evidence';
 -- Supabase Storage owns storage.objects and keeps RLS enabled by default; no ALTER is required here.
 drop policy if exists waste_evidence_upload on storage.objects;
 create policy waste_evidence_upload on storage.objects
-for insert to anon, authenticated
+for insert to authenticated
 with check (
   bucket_id = 'waste-evidence'
+  and split_part(name, '/', 1) = 'reports'
   and (metadata->>'mimetype') in ('image/jpeg','image/png','image/webp')
   and coalesce((metadata->>'size')::bigint, 0) between 1 and 10485760
+  and public.current_role() in ('field_manager','cleanliness_manager','municipality_manager','system_admin')
 );
 drop policy if exists waste_evidence_staff_read on storage.objects;
 create policy waste_evidence_staff_read on storage.objects

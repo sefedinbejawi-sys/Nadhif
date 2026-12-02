@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { 
   ShieldCheck, 
   Truck, 
-  CheckCircle2, 
   AlertCircle, 
   Filter, 
   Download, 
@@ -19,6 +18,7 @@ import {
 } from 'lucide-react';
 import { WasteReport, ReportStatus } from '../types';
 import { STATUS_CONFIG, WASTE_TYPES_CONFIG, NEIGHBORHOODS } from '../data/mockData';
+import { uploadReportEvidence } from '../lib/dataRepository';
 
 interface MunicipalityPortalProps {
   reports: WasteReport[];
@@ -50,7 +50,12 @@ export function MunicipalityPortal({
   const [assignedTeam, setAssignedTeam] = useState<string>(MUNICIPAL_TEAMS[0]);
   const [priority, setPriority] = useState<'normal' | 'high' | 'urgent'>('high');
   const [cleanNotes, setCleanNotes] = useState<string>('');
-  const [attachAfterPhoto, setAttachAfterPhoto] = useState<boolean>(true);
+  const [beforeEvidence, setBeforeEvidence] = useState<string>('');
+  const [afterEvidence, setAfterEvidence] = useState<string>('');
+  const [evidenceError, setEvidenceError] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const beforeInputRef = useRef<HTMLInputElement>(null);
+  const afterInputRef = useRef<HTMLInputElement>(null);
 
   // Filtered reports
   const filtered = reports.filter(r => {
@@ -77,26 +82,72 @@ export function MunicipalityPortal({
     setAssignedTeam(report.assignedTeam || MUNICIPAL_TEAMS[0]);
     setPriority(report.priority || 'normal');
     setCleanNotes(report.cleanNotes || '');
-    setAttachAfterPhoto(Boolean(report.photoAfter));
+    setBeforeEvidence('');
+    setAfterEvidence('');
+    setEvidenceError(null);
+  };
+
+  const handleEvidenceFile = (event: React.ChangeEvent<HTMLInputElement>, type: 'before' | 'after') => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setEvidenceError('يرجى اختيار صورة JPG أو PNG أو WebP.');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setEvidenceError('حجم الصورة يتجاوز 10 ميغابايت.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        if (type === 'before') setBeforeEvidence(reader.result);
+        else {
+          setAfterEvidence(reader.result);
+        }
+        setEvidenceError(null);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingReport) return;
 
-    const updated: WasteReport = {
-      ...editingReport,
-      status: newStatus,
-      assignedTeam,
-      priority,
-      cleanNotes: newStatus === 'cleaned' ? (cleanNotes.trim() || 'تم رفع النفايات وتطهير النقطة السوداء بالكامل بواسطة شاحنات البلدية.') : editingReport.cleanNotes,
-      photoAfter: editingReport.photoAfter,
-      cleanedDate: newStatus === 'cleaned' ? new Date().toISOString() : editingReport.cleanedDate,
-      updatedAt: new Date().toISOString(),
-    };
+    if (newStatus === 'cleaned' && !afterEvidence && !editingReport.photoAfter) {
+      setEvidenceError('لا يمكن اعتماد انتهاء التدخل دون رفع صورة واضحة بعد التنظيف.');
+      return;
+    }
 
-    await onUpdateReport(updated);
-    setEditingReport(null);
+    setEvidenceError(null);
+    setIsSaving(true);
+    try {
+      const uploadedBefore = beforeEvidence
+        ? await uploadReportEvidence(editingReport.id, 'before', beforeEvidence)
+        : editingReport.photoBefore;
+      const uploadedAfter = afterEvidence
+        ? await uploadReportEvidence(editingReport.id, 'after', afterEvidence)
+        : editingReport.photoAfter;
+      const updated: WasteReport = {
+        ...editingReport,
+        status: newStatus,
+        assignedTeam,
+        priority,
+        cleanNotes: newStatus === 'cleaned' ? (cleanNotes.trim() || 'تم رفع النفايات وتطهير النقطة السوداء بالكامل بواسطة شاحنات البلدية.') : editingReport.cleanNotes,
+        photoBefore: uploadedBefore,
+        photoAfter: uploadedAfter,
+        cleanedDate: newStatus === 'cleaned' ? new Date().toISOString() : editingReport.cleanedDate,
+        updatedAt: new Date().toISOString(),
+      };
+
+      await onUpdateReport(updated);
+      setEditingReport(null);
+    } catch (saveError) {
+      setEvidenceError(saveError instanceof Error ? saveError.message : 'تعذر حفظ توثيق التدخل.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   // Export CSV
@@ -519,13 +570,30 @@ export function MunicipalityPortal({
                 </div>
               </div>
 
-              {/* Cleanup notes & Proof photo if marking as cleaned */}
-              {newStatus === 'cleaned' && (
+              {/* Field evidence: before and after intervention photos */}
+              {(newStatus === 'in_progress' || newStatus === 'cleaned') && (
                 <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 space-y-3">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span>توثيق القضاء على النقطة السوداء:</span>
+                    <Camera className="w-4 h-4 text-emerald-600" />
+                    <span>توثيق التدخل من طرف رئيس الفرقة:</span>
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <EvidencePicker
+                      label="صورة قبل التدخل"
+                      value={beforeEvidence || editingReport.photoBefore}
+                      onClick={() => beforeInputRef.current?.click()}
+                    />
+                    <EvidencePicker
+                      label="صورة بعد التدخل"
+                      value={afterEvidence || editingReport.photoAfter}
+                      onClick={() => afterInputRef.current?.click()}
+                      required={newStatus === 'cleaned'}
+                    />
+                  </div>
+
+                  <input ref={beforeInputRef} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="hidden" onChange={event => handleEvidenceFile(event, 'before')} />
+                  <input ref={afterInputRef} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="hidden" onChange={event => handleEvidenceFile(event, 'after')} />
 
                   <div>
                     <label className="block text-[11px] font-bold text-emerald-800 mb-1">
@@ -540,19 +608,7 @@ export function MunicipalityPortal({
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-emerald-900 bg-white p-2.5 rounded-xl border border-emerald-200">
-                    <span className="flex items-center gap-1.5">
-                      <Camera className="w-3.5 h-3.5 text-emerald-600" />
-                      الصورة بعد التنظيف تُحفظ عبر Storage عند تفعيل رفع الملفات
-                    </span>
-                    <input 
-                      type="checkbox" 
-                      checked={attachAfterPhoto} 
-                      onChange={(e) => setAttachAfterPhoto(e.target.checked)}
-                      disabled
-                      className="w-4 h-4 rounded text-emerald-600 accent-emerald-600 cursor-pointer"
-                    />
-                  </div>
+                  {evidenceError && <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] text-rose-800" role="alert">{evidenceError}</div>}
                 </div>
               )}
 
@@ -570,7 +626,7 @@ export function MunicipalityPortal({
                   className="min-h-[40px] px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-1.5"
                 >
                   <Save className="w-3.5 h-3.5" />
-                  <span>حفظ التحديث</span>
+                  <span>{isSaving ? 'جارٍ رفع الصور وحفظ التحديث...' : 'حفظ التحديث'}</span>
                 </button>
               </div>
 
@@ -580,5 +636,24 @@ export function MunicipalityPortal({
       )}
 
     </div>
+  );
+}
+
+function EvidencePicker({
+  label,
+  value,
+  onClick,
+  required = false,
+}: {
+  label: string;
+  value?: string;
+  onClick: () => void;
+  required?: boolean;
+}) {
+  return (
+    <button type="button" onClick={onClick} className="relative overflow-hidden min-h-[116px] rounded-xl border border-emerald-200 bg-white text-right hover:border-emerald-500 transition-colors">
+      {value ? <img src={value} alt={label} className="absolute inset-0 w-full h-full object-cover" /> : <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-emerald-700"><Camera className="w-6 h-6" /><span className="text-[11px] font-bold">التقاط أو اختيار صورة</span></div>}
+      <span className="absolute bottom-0 inset-x-0 bg-slate-950/75 px-2 py-1.5 text-[10px] font-bold text-white">{label}{required ? ' *' : ''}</span>
+    </button>
   );
 }

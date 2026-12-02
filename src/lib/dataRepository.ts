@@ -153,6 +153,36 @@ export async function updateReport(report: WasteReport): Promise<WasteReport> {
   return reportFromRow(data as ReportRow);
 }
 
+/** Uploads field evidence to the private bucket and returns a one-year signed URL for display. */
+export async function uploadReportEvidence(
+  reportId: string,
+  evidenceType: 'before' | 'after',
+  dataUrl: string,
+): Promise<string> {
+  const client = requireSupabase();
+  const match = dataUrl.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+  if (!match) throw new Error('صيغة صورة التوثيق غير مدعومة. استخدم JPG أو PNG أو WebP.');
+
+  const [, contentType, base64] = match;
+  const binary = atob(base64);
+  const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+  if (bytes.byteLength > 10 * 1024 * 1024) throw new Error('حجم صورة التوثيق يتجاوز 10 ميغابايت.');
+
+  const extension = contentType.split('/')[1] === 'jpeg' ? 'jpg' : contentType.split('/')[1];
+  const path = `reports/${reportId}/${evidenceType}-${Date.now()}.${extension}`;
+  const { error: uploadError } = await client.storage.from('waste-evidence').upload(path, bytes, {
+    contentType,
+    upsert: false,
+  });
+  if (uploadError) throw new Error(`تعذر رفع صورة ${evidenceType === 'before' ? 'قبل' : 'بعد'} التدخل: ${uploadError.message}`);
+
+  const { data: signed, error: signedError } = await client.storage
+    .from('waste-evidence')
+    .createSignedUrl(path, 60 * 60 * 24 * 365);
+  if (signedError || !signed?.signedUrl) throw new Error(`تم رفع الصورة لكن تعذر إنشاء رابط عرض آمن: ${signedError?.message || 'لا يوجد رابط'}`);
+  return signed.signedUrl;
+}
+
 export async function incrementReportRepeat(reportId: string): Promise<WasteReport> {
   const client = requireSupabase();
   const { data, error } = await client.rpc('increment_report_repeat', { report_id_input: reportId });
