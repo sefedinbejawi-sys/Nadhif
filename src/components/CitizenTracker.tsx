@@ -159,11 +159,11 @@ export function CitizenTracker({
                       </div>
 
                       <div className="space-y-0.5">
-                        <div className="flex items-center justify-between text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
                           <span className={`font-bold ${step.completed ? 'text-slate-900' : 'text-slate-500'}`}>
                             {step.title}
                           </span>
-                          <span className="text-[10px] text-slate-400 font-mono">{step.date}</span>
+                          <span className="text-[10px] text-slate-400 font-mono tabular-nums">{step.date}</span>
                         </div>
                         <p className="text-[11px] text-slate-500 leading-relaxed">
                           {step.desc}
@@ -215,7 +215,7 @@ export function CitizenTracker({
               <div 
                 key={report.id}
                 onClick={() => onSelectReport(report)}
-                className="p-4 bg-white rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer space-y-3 flex flex-col justify-between"
+                className="p-4 bg-white rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer space-y-3 flex flex-col justify-between min-w-0"
               >
                 <div>
                   <div className="flex items-center justify-between">

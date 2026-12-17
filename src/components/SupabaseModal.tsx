@@ -39,7 +39,7 @@ export function SupabaseModal({ isOpen, onClose }: SupabaseModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
       <div 
-        className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
         dir="rtl"
       >
         <div className="px-5 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
@@ -84,7 +84,7 @@ export function SupabaseModal({ isOpen, onClose }: SupabaseModalProps) {
               <li>أنشئ مشروعاً مجانياً على منصة <span className="font-semibold text-slate-800">Supabase.com</span>.</li>
               <li>انسخ ملف المخطط <span className="font-mono bg-slate-100 px-1 py-0.5 rounded">/supabase_schema.sql</span> الموجود في جذر المشروع إلى SQL Editor في Supabase.</li>
               <li>أضف المتغيرين التاليين إلى ملف <span className="font-mono bg-slate-100 px-1 py-0.5 rounded">.env</span>:
-                <pre className="mt-1 p-2 bg-slate-900 text-slate-200 rounded-lg font-mono text-[10px] dir-ltr text-left overflow-x-auto">
+                <pre dir="ltr" className="mt-1 p-2 bg-slate-900 text-slate-200 rounded-lg font-mono text-[10px] text-left overflow-x-auto">
                   VITE_SUPABASE_URL=https://your-project.supabase.co{'\n'}
                   VITE_SUPABASE_ANON_KEY=your-anon-public-key
                 </pre>
@@ -107,7 +107,7 @@ export function SupabaseModal({ isOpen, onClose }: SupabaseModalProps) {
                 <span>{copied ? 'تم النسخ' : 'نسخ الكود'}</span>
               </button>
             </div>
-            <pre className="p-3 bg-slate-900 text-slate-200 rounded-xl font-mono text-[10px] overflow-x-auto text-left dir-ltr max-h-36">
+            <pre dir="ltr" className="p-3 bg-slate-900 text-slate-200 rounded-xl font-mono text-[10px] overflow-x-auto text-left max-h-36">
               {SUPABASE_SCHEMA_SNIPPET}
             </pre>
           </div>

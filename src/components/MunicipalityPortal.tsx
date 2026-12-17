@@ -128,7 +128,11 @@ export function MunicipalityPortal({
         status: newStatus,
         assignedTeam,
         priority,
-        cleanNotes: newStatus === 'cleaned' ? (cleanNotes.trim() || 'تم رفع النفايات وتطهير النقطة السوداء بالكامل بواسطة شاحنات البلدية.') : editingReport.cleanNotes,
+        cleanNotes:
+          cleanNotes.trim() ||
+          (newStatus === 'cleaned'
+            ? 'تم رفع النفايات وتطهير النقطة السوداء بالكامل بواسطة شاحنات البلدية.'
+            : editingReport.cleanNotes),
         photoBefore: updatedBefore,
         photoAfter: updatedAfter,
         cleanedDate: newStatus === 'cleaned' ? new Date().toISOString() : editingReport.cleanedDate,
@@ -271,10 +275,10 @@ export function MunicipalityPortal({
         </div>
       </div>
 
-      {/* Adaptive Display: Responsive Cards for Mobile (< md), Table for Desktop (>= md) */}
+      {/* Adaptive Display: 1-col Mobile & 2-col Tablet Cards (< lg), Full Table for Desktop (>= lg) */}
       
-      {/* 1. Mobile Cards (< md) */}
-      <div className="block md:hidden space-y-3">
+      {/* 1. Mobile & Tablet Cards (< lg) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden gap-3">
         {filtered.map(report => (
           <div 
             key={report.id}
@@ -333,14 +337,14 @@ export function MunicipalityPortal({
         ))}
 
         {filtered.length === 0 && (
-          <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs">
+          <div className="md:col-span-2 p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs">
             لا توجد بلاغات مطابقة لخيارات البحث المحددة.
           </div>
         )}
       </div>
 
-      {/* 2. Desktop Table (>= md) */}
-      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* 2. Desktop Table (>= lg) */}
+      <div className="hidden lg:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
@@ -434,7 +438,7 @@ export function MunicipalityPortal({
       {editingReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <div 
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             dir="rtl"
           >
             <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">

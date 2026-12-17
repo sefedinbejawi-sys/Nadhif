@@ -70,6 +70,13 @@ export function ReportModal({
     }
   }, [isCameraOpen]);
 
+  useEffect(() => {
+    if (isOpen) {
+      setLat(initialCoords?.lat ?? EL_OUED_COORDINATES.lat);
+      setLng(initialCoords?.lng ?? EL_OUED_COORDINATES.lng);
+    }
+  }, [isOpen, initialCoords]);
+
   if (!isOpen) return null;
 
   // Handle Photo File selection
@@ -193,7 +200,7 @@ export function ReportModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
       <div 
-        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
         dir="rtl"
       >
         {/* Modal Header */}

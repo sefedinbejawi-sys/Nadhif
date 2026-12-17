@@ -3,7 +3,6 @@ import { Navbar, ActiveTab } from './components/Navbar';
 import { DemoBanner } from './components/DemoBanner';
 import { StatsOverview } from './components/StatsOverview';
 import { MapView } from './components/MapView';
-import { MunicipalityPortal } from './components/MunicipalityPortal';
 import { AssociationsSpace } from './components/AssociationsSpace';
 import { CitizenTracker } from './components/CitizenTracker';
 import { ReportModal } from './components/ReportModal';
@@ -46,18 +45,6 @@ export default function App() {
 
     saveMyReportId(newReport.id);
     setMyReportedIds(prev => [newReport.id, ...prev.filter(id => id !== newReport.id)]);
-  };
-
-  const handleUpdateReport = async (updatedReport: WasteReport) => {
-    const updated = reports.map(report =>
-      report.id === updatedReport.id ? updatedReport : report
-    );
-    setReports(updated);
-    saveReports(updated);
-
-    if (selectedReportForDetail && selectedReportForDetail.id === updatedReport.id) {
-      setSelectedReportForDetail(updatedReport);
-    }
   };
 
   const handleConfirmReportRepeat = (reportId: string) => {
@@ -103,10 +90,8 @@ export default function App() {
     setIsReportModalOpen(true);
   };
 
-  const newReportsCount = reports.filter(report => report.status === 'new').length;
-
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800" dir="rtl">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 overflow-x-hidden" dir="rtl">
       <DemoBanner
         onResetData={handleResetData}
         onOpenSupabaseModal={() => setIsSupabaseModalOpen(true)}
@@ -119,8 +104,6 @@ export default function App() {
           setReportModalCoords(null);
           setIsReportModalOpen(true);
         }}
-        reportsCount={reports.length}
-        newReportsCount={newReportsCount}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 md:pb-12">
@@ -164,14 +147,6 @@ export default function App() {
               onRequestReportAtLocation={handleRequestReportAtLocation}
             />
           </div>
-        )}
-
-        {activeTab === 'municipality' && (
-          <MunicipalityPortal
-            reports={reports}
-            onUpdateReport={handleUpdateReport}
-            onViewReportDetails={setSelectedReportForDetail}
-          />
         )}
 
         {activeTab === 'associations' && (

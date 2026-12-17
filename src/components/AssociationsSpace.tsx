@@ -133,33 +133,37 @@ export function AssociationsSpace({
         </div>
 
         {/* Interactive Responsive Slider Container */}
-        <div className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-[21/9] rounded-2xl overflow-hidden select-none border border-slate-200 bg-slate-100 shadow-inner">
+        <div
+          dir="ltr"
+          className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-[21/9] rounded-2xl overflow-hidden select-none border border-slate-200 bg-slate-100 shadow-inner"
+        >
           {/* AFTER Image (Bottom layer) */}
           <img 
             src={cleanAfter} 
             alt="الموقع بعد التنظيف" 
             className="absolute inset-0 w-full h-full object-cover"
+            referrerPolicy="no-referrer"
           />
 
-          {/* BEFORE Image (Clipped overlay) */}
+          {/* BEFORE Image (Clipped overlay without aspect distortion) */}
           <div 
-            className="absolute inset-0 overflow-hidden pointer-events-none"
-            style={{ width: `${sliderPos}%` }}
+            className="absolute inset-0 pointer-events-none"
+            style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
           >
             <img 
               src={wasteDebris} 
               alt="الموقع قبل التنظيف" 
-              className="absolute inset-0 w-full h-full object-cover max-w-none"
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              className="w-full h-full object-cover"
+              referrerPolicy="no-referrer"
             />
           </div>
 
           {/* Divider Handle */}
           <div 
-            className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)] flex items-center justify-center pointer-events-none"
+            className="absolute top-0 bottom-0 w-0.5 sm:w-1 bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)] flex items-center justify-center pointer-events-none -translate-x-1/2"
             style={{ left: `${sliderPos}%` }}
           >
-            <div className="w-8 h-8 rounded-full bg-white text-slate-800 shadow-lg border border-slate-300 flex items-center justify-center text-xs">
+            <div className="w-8 h-8 rounded-full bg-white text-slate-800 shadow-lg border border-slate-300 flex items-center justify-center text-xs shrink-0">
               <ArrowLeftRight className="w-4 h-4 text-emerald-600" />
             </div>
           </div>
@@ -176,10 +180,10 @@ export function AssociationsSpace({
           />
 
           {/* Responsive Badges */}
-          <div className="absolute top-2.5 sm:top-3 right-2.5 sm:right-3 bg-rose-600/90 text-white text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none">
+          <div dir="rtl" className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 bg-rose-600/90 text-white text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none">
             قبل: نقطة سوداء
           </div>
-          <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 bg-emerald-600/90 text-white text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none">
+          <div dir="rtl" className="absolute top-2.5 sm:top-3 right-2.5 sm:right-3 bg-emerald-600/90 text-white text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-lg backdrop-blur-sm pointer-events-none">
             بعد: بيئة نظيفة
           </div>
         </div>
@@ -314,7 +318,7 @@ export function AssociationsSpace({
       {selectedCampaignToJoin && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <div 
-            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             dir="rtl"
           >
             <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -398,7 +402,7 @@ export function AssociationsSpace({
       {isCreatingCampaign && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <div 
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             dir="rtl"
           >
             <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">

@@ -40,6 +40,7 @@ export function MapView({
   const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('all');
   const [clickedCoord, setClickedCoord] = useState<{ lat: number; lng: number } | null>(null);
   const [isLocating, setIsLocating] = useState(false);
+  const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   
   // Mobile view mode: 'map' or 'list'
@@ -215,9 +216,11 @@ export function MapView({
   // Geolocation
   const handleLocateMe = () => {
     if (!navigator.geolocation) {
-      alert('خدمة تحديد الموقع الجغرافي غير مدعومة في متصفحك');
+      setLocationNotice('خدمة تحديد الموقع الجغرافي غير مدعومة في متصفحك.');
+      window.setTimeout(() => setLocationNotice(null), 3500);
       return;
     }
+    setLocationNotice(null);
     setIsLocating(true);
     navigator.geolocation.getCurrentPosition(
       pos => {
@@ -247,6 +250,8 @@ export function MapView({
       },
       () => {
         setIsLocating(false);
+        setLocationNotice('تعذر الحصول على موقعك الحالي، تم التمركز على وسط مدينة الوادي.');
+        window.setTimeout(() => setLocationNotice(null), 3500);
         if (mapInstanceRef.current) {
           mapInstanceRef.current.setView([EL_OUED_COORDINATES.lat, EL_OUED_COORDINATES.lng], 15);
         }
@@ -295,12 +300,12 @@ export function MapView({
         </button>
       </div>
 
-      {/* Main Container - Split View on Desktop (lg:), Full View on Mobile */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[calc(100vh-13rem)] min-h-[550px] max-h-[850px]">
+      {/* Main Container - Split View on Desktop (lg:), Full View on Mobile & Tablet */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[62dvh] min-h-[380px] sm:h-[68dvh] sm:min-h-[460px] lg:h-[calc(100vh-13rem)] lg:min-h-[560px] lg:max-h-[820px]">
         
         {/* Left Column on Desktop (lg:col-span-5 xl:col-span-4): Interactive Report Explorer */}
-        <div className={`lg:col-span-5 xl:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden ${
-          mobileViewMode === 'list' ? 'flex' : 'hidden lg:flex'
+        <div className={`lg:col-span-5 xl:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden min-h-0 ${
+          mobileViewMode === 'list' ? 'flex h-full' : 'hidden lg:flex'
         }`}>
           {/* Header & Search */}
           <div className="p-4 border-b border-slate-100 space-y-3 bg-slate-50/50">
@@ -399,7 +404,7 @@ export function MapView({
         </div>
 
         {/* Right Column on Desktop (lg:col-span-7 xl:col-span-8): The Interactive Map */}
-        <div className={`lg:col-span-7 xl:col-span-8 relative w-full h-full rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-white ${
+        <div className={`lg:col-span-7 xl:col-span-8 relative w-full h-full min-h-0 rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-white ${
           mobileViewMode === 'map' ? 'block' : 'hidden lg:block'
         }`}>
           
@@ -407,7 +412,7 @@ export function MapView({
           <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
             
             {/* Status Filter Pills (Horizontally scrollable on mobile) */}
-            <div className="pointer-events-auto flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md rounded-2xl shadow-md border border-slate-200/80 text-xs max-w-full overflow-x-auto no-scrollbar">
+            <div className="pointer-events-auto flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md rounded-2xl shadow-md border border-slate-200/80 text-xs max-w-full min-w-0 overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setStatusFilter('all')}
                 className={`min-h-[34px] px-3 rounded-xl font-bold transition-colors whitespace-nowrap text-[11px] ${
@@ -465,16 +470,22 @@ export function MapView({
           {/* Leaflet Map Div */}
           <div ref={mapContainerRef} className="w-full h-full relative" />
 
+          {locationNotice && (
+            <div role="status" className="absolute top-16 sm:top-14 left-3 right-3 sm:left-auto sm:right-3 z-20 sm:max-w-xs bg-slate-900/90 text-white text-[11px] font-medium px-3 py-2 rounded-xl shadow-lg">
+              {locationNotice}
+            </div>
+          )}
+
           {/* Bottom Floating Prompt when clicked on map to report */}
           {clickedCoord && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 p-3.5 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
+            <div className="absolute bottom-3 sm:bottom-5 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-20 sm:w-full sm:max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 p-3 sm:p-3.5 flex items-center justify-between gap-2 sm:gap-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="truncate">
-                  <p className="text-xs font-bold text-slate-800">إحداثيات محددة على الخريطة</p>
-                  <p className="text-[10px] text-slate-500 font-mono">
+                  <p className="text-xs font-bold text-slate-800 truncate">إحداثيات محددة على الخريطة</p>
+                  <p className="text-[10px] text-slate-500 font-mono tabular-nums">
                     {clickedCoord.lat.toFixed(4)}°, {clickedCoord.lng.toFixed(4)}°
                   </p>
                 </div>
@@ -482,18 +493,20 @@ export function MapView({
 
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
+                  type="button"
                   onClick={() => onRequestReportAtLocation(clickedCoord.lat, clickedCoord.lng)}
-                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm transition-colors"
+                  className="min-h-[36px] px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm transition-colors whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>إبلاغ هنا</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     setClickedCoord(null);
                     if (tempMarkerRef.current) tempMarkerRef.current.remove();
                   }}
-                  className="p-1.5 text-slate-400 hover:text-slate-600 text-xs"
+                  className="min-h-[36px] px-2 py-1.5 text-slate-400 hover:text-slate-600 text-xs whitespace-nowrap"
                 >
                   إلغاء
                 </button>

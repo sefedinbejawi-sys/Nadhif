@@ -17,7 +17,7 @@ interface StatsOverviewProps {
   reports: WasteReport[];
   campaigns: Campaign[];
   onOpenReportModal: () => void;
-  onNavigateToTab: (tab: 'map' | 'municipality' | 'associations' | 'tracking') => void;
+  onNavigateToTab: (tab: 'map' | 'associations' | 'tracking') => void;
 }
 
 export function StatsOverview({
@@ -101,7 +101,7 @@ export function StatsOverview({
       <section aria-label="الإحصائيات الرئيسية" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
         
         {/* Total Points */}
-        <div className="p-3.5 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3.5 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-1.5 sm:space-y-2 min-w-0">
           <div className="flex items-center justify-between">
             <span className="text-[11px] sm:text-xs font-bold text-slate-500">النقاط المرصودة</span>
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -176,7 +176,7 @@ export function StatsOverview({
       <section aria-label="تفاصيل الأحياء ونوعية النفايات" className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         
         {/* Neighborhood Cleanliness Index (2 Cols on lg:) */}
-        <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-4 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
