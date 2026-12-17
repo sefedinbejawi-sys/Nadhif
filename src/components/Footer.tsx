@@ -81,13 +81,22 @@ export function Footer({ onOpenReportModal, onOpenSupabaseModal }: FooterProps) 
         </div>
 
         {/* Disclaimer & Copyright */}
-        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
-          <p>
-            تطبيق تجريبي تفاعلي لمكافحة النقاط السوداء بمدينة الوادي، الجزائر · جميع الحقوق محفوظة © {new Date().getFullYear()}
-          </p>
-          <div className="flex items-center gap-1 text-slate-400">
-            <span>تم التصميم والتطوير بحرص من أجل بيئة وادي سوف</span>
-            <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
+        <div className="pt-6 border-t border-slate-800 space-y-3 text-[11px] text-slate-400">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>
+              تطبيق تجريبي تفاعلي لمكافحة النقاط السوداء بمدينة الوادي، الجزائر · © {new Date().getFullYear()}
+            </p>
+            <div className="flex items-center gap-1 text-slate-400">
+              <span>تم التصميم والتطوير بحرص من أجل بيئة وادي سوف</span>
+              <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
+            </div>
+          </div>
+          <div className="pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center">
+            <p className="font-semibold text-slate-300">
+              تطوير و تصميم : <span className="text-emerald-400 font-bold" dir="ltr">jimi web</span>
+            </p>
+            <span className="hidden sm:inline text-slate-600">·</span>
+            <p className="text-slate-400">كل الحقوق المحفوظة</p>
           </div>
         </div>
 

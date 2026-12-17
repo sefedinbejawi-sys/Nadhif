@@ -204,6 +204,12 @@ export default function AdminApp() {
             </a>
           </div>
         </div>
+        <footer className="mt-6 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+          <p className="font-semibold">
+            تطوير و تصميم : <span className="text-emerald-600 dark:text-emerald-400 font-bold" dir="ltr">jimi web</span>
+          </p>
+          <p>كل الحقوق المحفوظة</p>
+        </footer>
         <OfflineIndicator />
       </div>
     );
@@ -306,6 +312,14 @@ export default function AdminApp() {
             onViewReportDetails={setSelectedReport}
           />
         </section>
+
+        <footer className="pt-4 pb-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
+          <p className="font-semibold">
+            تطوير و تصميم : <span className="text-emerald-600 dark:text-emerald-400 font-bold" dir="ltr">jimi web</span>
+          </p>
+          <span className="hidden sm:inline text-slate-400 dark:text-slate-600">·</span>
+          <p>كل الحقوق المحفوظة</p>
+        </footer>
       </main>
 
       <ReportDetailModal
