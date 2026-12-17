@@ -66,10 +66,10 @@ export function SupabaseModal({ isOpen, onClose }: SupabaseModalProps) {
             <Server className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-bold text-xs sm:text-sm">
-                وضع مصدر البيانات: {status.isConfigured ? 'مرتبط بقاعدة بيانات Supabase حية' : 'غير مهيأ — لا توجد بيانات رسمية محملة'}
+                وضع مصدر البيانات: بيانات افتراضية تجريبية محلية (بدون قاعدة بيانات حالياً)
               </p>
               <p className="text-slate-600 text-[11px] leading-relaxed">
-                تمر عمليات الوضع الرسمي عبر Supabase فقط. عند غياب الإعدادات لا يعرض التطبيق بيانات تجريبية باعتبارها رسمية ولا يدّعي حفظ أي عملية؛ استخدم <span className="font-mono">?demo=1</span> للمعاينة البصرية فقط.
+                يعمل التطبيق حالياً ببيانات افتراضية متكاملة مع حفظ التعديلات مؤقتاً في المتصفح (LocalStorage) لأغراض العرض والتجربة، دون ربط بقاعدة بيانات خارجية. يمكنك ربطه لاحقاً مع Supabase باتباع الخطوات أدناه.
               </p>
             </div>
           </div>

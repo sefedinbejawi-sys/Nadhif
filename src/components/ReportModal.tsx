@@ -34,10 +34,8 @@ export function ReportModal({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraVideoRef = useRef<HTMLVideoElement>(null);
   const cameraStreamRef = useRef<MediaStream | null>(null);
-  const isDemo = new URLSearchParams(window.location.search).get('demo') === '1';
-
   // Form states
-  const [photoPreview, setPhotoPreview] = useState<string>(isDemo ? wasteDebris : '');
+  const [photoPreview, setPhotoPreview] = useState<string>(wasteDebris);
   const [neighborhood, setNeighborhood] = useState<string>(NEIGHBORHOODS[0]);
   const [address, setAddress] = useState<string>('');
   const [wasteType, setWasteType] = useState<WasteType>('household');

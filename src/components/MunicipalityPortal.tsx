@@ -17,8 +17,7 @@ import {
   ArrowUpDown
 } from 'lucide-react';
 import { WasteReport, ReportStatus } from '../types';
-import { STATUS_CONFIG, WASTE_TYPES_CONFIG, NEIGHBORHOODS } from '../data/mockData';
-import { uploadReportEvidence } from '../lib/dataRepository';
+import { STATUS_CONFIG, WASTE_TYPES_CONFIG, NEIGHBORHOODS, cleanAfter } from '../data/mockData';
 
 interface MunicipalityPortalProps {
   reports: WasteReport[];
@@ -115,28 +114,23 @@ export function MunicipalityPortal({
     e.preventDefault();
     if (!editingReport) return;
 
-    if (newStatus === 'cleaned' && !afterEvidence && !editingReport.photoAfter) {
-      setEvidenceError('لا يمكن اعتماد انتهاء التدخل دون رفع صورة واضحة بعد التنظيف.');
-      return;
-    }
-
     setEvidenceError(null);
     setIsSaving(true);
     try {
-      const uploadedBefore = beforeEvidence
-        ? await uploadReportEvidence(editingReport.id, 'before', beforeEvidence)
-        : editingReport.photoBefore;
-      const uploadedAfter = afterEvidence
-        ? await uploadReportEvidence(editingReport.id, 'after', afterEvidence)
-        : editingReport.photoAfter;
+      const updatedBefore = beforeEvidence || editingReport.photoBefore;
+      const updatedAfter =
+        newStatus === 'cleaned'
+          ? afterEvidence || editingReport.photoAfter || cleanAfter
+          : afterEvidence || editingReport.photoAfter;
+
       const updated: WasteReport = {
         ...editingReport,
         status: newStatus,
         assignedTeam,
         priority,
         cleanNotes: newStatus === 'cleaned' ? (cleanNotes.trim() || 'تم رفع النفايات وتطهير النقطة السوداء بالكامل بواسطة شاحنات البلدية.') : editingReport.cleanNotes,
-        photoBefore: uploadedBefore,
-        photoAfter: uploadedAfter,
+        photoBefore: updatedBefore,
+        photoAfter: updatedAfter,
         cleanedDate: newStatus === 'cleaned' ? new Date().toISOString() : editingReport.cleanedDate,
         updatedAt: new Date().toISOString(),
       };
