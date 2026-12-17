@@ -1,4 +1,5 @@
 import { ShieldCheck, PhoneCall, Heart } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   onOpenReportModal: () => void;
@@ -68,7 +69,10 @@ export function Footer({ onOpenReportModal, onOpenSupabaseModal }: FooterProps) 
                 </button>
               </li>
               <li>خرائط Leaflet & OpenStreetMap</li>
-              <li>تطبيق ويب متجاوب Mobile-First</li>
+              <li>تطبيق ويب متجاوب وقابل للتثبيت (PWA)</li>
+              <li className="pt-1">
+                <PWAInstallButton variant="footer" showFallback />
+              </li>
             </ul>
           </div>
 

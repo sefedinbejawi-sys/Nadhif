@@ -11,6 +11,7 @@ import {
   Award
 } from 'lucide-react';
 import { NEIGHBORHOODS, elOuedHero, WASTE_TYPES_CONFIG } from '../data/mockData';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface StatsOverviewProps {
   reports: WasteReport[];
@@ -90,6 +91,8 @@ export function StatsOverview({
               <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>استكشاف الخريطة الحية</span>
             </button>
+
+            <PWAInstallButton variant="hero" showFallback />
           </div>
         </div>
       </section>

@@ -10,6 +10,7 @@ import { ReportModal } from './components/ReportModal';
 import { ReportDetailModal } from './components/ReportDetailModal';
 import { SupabaseModal } from './components/SupabaseModal';
 import { Footer } from './components/Footer';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import type { Campaign, WasteReport } from './types';
 import {
   getMyReportedIds,
@@ -219,6 +220,8 @@ export default function App() {
         }}
         onOpenSupabaseModal={() => setIsSupabaseModalOpen(true)}
       />
+
+      <OfflineIndicator />
     </div>
   );
 }

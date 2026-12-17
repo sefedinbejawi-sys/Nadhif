@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Activity, ArrowRight, BarChart3, RefreshCw, ShieldCheck, Truck, Users } from 'lucide-react';
 import { MunicipalityPortal } from './components/MunicipalityPortal';
 import { ReportDetailModal } from './components/ReportDetailModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import type { WasteReport } from './types';
 import { loadReports, resetMockData, saveReports } from './data/mockData';
 
@@ -123,6 +124,7 @@ export default function AdminApp() {
           saveReports(updated);
         }}
       />
+      <OfflineIndicator />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { RotateCcw, Database, CheckCircle2, ChevronRight, X } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface DemoBannerProps {
   onResetData: () => void;
@@ -50,6 +51,8 @@ export function DemoBanner({ onResetData, onOpenSupabaseModal }: DemoBannerProps
               <span className="sm:hidden">إعادة ضبط</span>
             </button>
           )}
+
+          <PWAInstallButton variant="banner" />
 
           <button
             onClick={onOpenSupabaseModal}
