@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   html {
@@ -60,8 +61,8 @@
 }
 
 .leaflet-bar a {
-  background-color: #ffffff !important;
-  color: #1e293b !important;
+  background-color: #ffffff;
+  color: #1e293b;
   width: 34px !important;
   height: 34px !important;
   line-height: 34px !important;
@@ -69,7 +70,21 @@
 }
 
 .leaflet-bar a:hover {
-  background-color: #f1f5f9 !important;
+  background-color: #f1f5f9;
+}
+
+.dark .leaflet-bar {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+.dark .leaflet-bar a {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-bottom-color: #1e293b;
+}
+
+.dark .leaflet-bar a:hover {
+  background-color: #1e293b;
 }
 
 .custom-map-marker {

@@ -101,73 +101,73 @@ export function StatsOverview({
       <section aria-label="الإحصائيات الرئيسية" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
         
         {/* Total Points */}
-        <div className="p-3.5 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-1.5 sm:space-y-2 min-w-0">
+        <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-1.5 sm:space-y-2 min-w-0">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-bold text-slate-500">النقاط المرصودة</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">النقاط المرصودة</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
               <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div className="flex items-baseline gap-1.5 sm:gap-2">
-            <span className="text-xl sm:text-3xl font-extrabold font-mono text-slate-900 tabular-nums">
+            <span className="text-xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white tabular-nums">
               {totalReports}
             </span>
-            <span className="text-[10px] sm:text-xs text-slate-500">نقطة</span>
+            <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">نقطة</span>
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">رصدها المواطنون</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 truncate">رصدها المواطنون</p>
         </div>
 
         {/* Cleaned Points */}
-        <div className="p-3.5 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-1.5 sm:space-y-2 min-w-0">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-bold text-slate-500">تم استئصالها</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">تم استئصالها</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div className="flex items-baseline gap-1.5 sm:gap-2">
-            <span className="text-xl sm:text-3xl font-extrabold font-mono text-emerald-700 tabular-nums">
+            <span className="text-xl sm:text-3xl font-extrabold font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
               {cleanedReports}
             </span>
-            <span className="text-[10px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">
+            <span className="text-[10px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-1.5 py-0.2 rounded">
               {successRate}% إنجاز
             </span>
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">مواقع مطهرة بالكامل</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 truncate">مواقع مطهرة بالكامل</p>
         </div>
 
         {/* In Progress */}
-        <div className="p-3.5 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-1.5 sm:space-y-2 min-w-0">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-bold text-slate-500">تدخلات جارية</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">تدخلات جارية</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
               <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div className="flex items-baseline gap-1.5 sm:gap-2">
-            <span className="text-xl sm:text-3xl font-extrabold font-mono text-amber-600 tabular-nums">
+            <span className="text-xl sm:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 tabular-nums">
               {inProgressReports}
             </span>
-            <span className="text-[10px] sm:text-xs text-slate-500">فرق ميدانية</span>
+            <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">فرق ميدانية</span>
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">شاحنات وجرافات بالميدان</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 truncate">شاحنات وجرافات بالميدان</p>
         </div>
 
         {/* Volunteers */}
-        <div className="p-3.5 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-1.5 sm:space-y-2">
+        <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-1.5 sm:space-y-2 min-w-0">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-bold text-slate-500">المتطوعون</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">المتطوعون</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-teal-100 dark:bg-teal-950/70 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
               <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div className="flex items-baseline gap-1.5 sm:gap-2">
-            <span className="text-xl sm:text-3xl font-extrabold font-mono text-teal-700 tabular-nums">
+            <span className="text-xl sm:text-3xl font-extrabold font-mono text-teal-700 dark:text-teal-400 tabular-nums">
               {totalVolunteers}
             </span>
-            <span className="text-[10px] sm:text-xs text-slate-500">متطوع</span>
+            <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">متطوع</span>
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">في {campaigns.length} مبادرات جمعوية</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 truncate">في {campaigns.length} مبادرات جمعوية</p>
         </div>
 
       </section>
@@ -176,20 +176,20 @@ export function StatsOverview({
       <section aria-label="تفاصيل الأحياء ونوعية النفايات" className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         
         {/* Neighborhood Cleanliness Index (2 Cols on lg:) */}
-        <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-4 min-w-0">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-4 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-emerald-600" />
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>مؤشر النظافة حسب أحياء مدينة الوادي</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 متابعة البلاغات المعالجة والمتبقية في كل قطاع حضري
               </p>
             </div>
             <button
               onClick={() => onNavigateToTab('map')}
-              className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 self-start sm:self-auto"
+              className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 flex items-center gap-1 self-start sm:self-auto"
             >
               <span>عرض الخريطة</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -200,15 +200,15 @@ export function StatsOverview({
             {neighborhoodData.map(item => (
               <div key={item.name} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-800">{item.name}</span>
-                  <div className="flex items-center gap-1.5 sm:gap-2 text-slate-500 font-mono text-[11px]">
-                    <span className="text-emerald-700 font-bold">{item.cleaned} تم تنظيفها</span>
+                  <span className="font-bold text-slate-800 dark:text-slate-200">{item.name}</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-slate-500 dark:text-slate-400 font-mono text-[11px] tabular-nums">
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold">{item.cleaned} تم تنظيفها</span>
                     <span>/</span>
                     <span>{item.total} إجمالي</span>
                   </div>
                 </div>
 
-                <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
+                <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex">
                   <div 
                     className="h-full bg-emerald-500 transition-all duration-500" 
                     style={{ width: `${item.rate}%` }} 
@@ -224,10 +224,10 @@ export function StatsOverview({
         </div>
 
         {/* Waste Composition Card (1 Col on lg:) */}
-        <div className="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-4 min-w-0">
           <div>
-            <h2 className="text-sm sm:text-base font-bold text-slate-900">طبيعة النفايات المرصودة</h2>
-            <p className="text-xs text-slate-500 mt-0.5">التصنيف حسب نوع المخلفات بمدينة الوادي</p>
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">طبيعة النفايات المرصودة</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">التصنيف حسب نوع المخلفات بمدينة الوادي</p>
           </div>
 
           <div className="space-y-2 pt-1">
@@ -236,13 +236,13 @@ export function StatsOverview({
               return (
                 <div 
                   key={key} 
-                  className="p-2 sm:p-2.5 rounded-xl border border-slate-100 bg-slate-50/60 flex items-center justify-between text-xs"
+                  className="p-2 sm:p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/60 flex items-center justify-between text-xs"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm sm:text-base">{config.icon}</span>
-                    <span className="font-semibold text-slate-700 text-[11px] sm:text-xs">{config.label}</span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-sm sm:text-base shrink-0">{config.icon}</span>
+                    <span className="font-semibold text-slate-700 dark:text-slate-200 text-[11px] sm:text-xs truncate">{config.label}</span>
                   </div>
-                  <span className="font-mono font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200 text-[11px]">
+                  <span className="font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-950 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[11px] shrink-0">
                     {count}
                   </span>
                 </div>
@@ -250,12 +250,12 @@ export function StatsOverview({
             })}
           </div>
 
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
             <button
               onClick={() => onNavigateToTab('associations')}
-              className="w-full min-h-[42px] py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full min-h-[42px] py-2 px-3 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors"
             >
-              <Users className="w-3.5 h-3.5 text-emerald-600" />
+              <Users className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>مبادرات الجمعيات البيئية للتنظيف</span>
             </button>
           </div>

@@ -278,11 +278,13 @@ export function MapView({
     <div className="space-y-3">
       
       {/* Mobile Toggle Bar between Map and List (hidden on lg:) */}
-      <div className="flex lg:hidden items-center justify-between gap-2 p-1.5 bg-slate-200/80 rounded-2xl">
+      <div className="flex lg:hidden items-center justify-between gap-2 p-1.5 bg-slate-200/80 dark:bg-slate-800 rounded-2xl">
         <button
           onClick={() => setMobileViewMode('map')}
           className={`flex-1 min-h-[40px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-            mobileViewMode === 'map' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-600'
+            mobileViewMode === 'map'
+              ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-sm'
+              : 'text-slate-600 dark:text-slate-300'
           }`}
         >
           <MapIcon className="w-4 h-4" />
@@ -292,7 +294,9 @@ export function MapView({
         <button
           onClick={() => setMobileViewMode('list')}
           className={`flex-1 min-h-[40px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-            mobileViewMode === 'list' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-600'
+            mobileViewMode === 'list'
+              ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-sm'
+              : 'text-slate-600 dark:text-slate-300'
           }`}
         >
           <List className="w-4 h-4" />
@@ -304,17 +308,17 @@ export function MapView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[62dvh] min-h-[380px] sm:h-[68dvh] sm:min-h-[460px] lg:h-[calc(100vh-13rem)] lg:min-h-[560px] lg:max-h-[820px]">
         
         {/* Left Column on Desktop (lg:col-span-5 xl:col-span-4): Interactive Report Explorer */}
-        <div className={`lg:col-span-5 xl:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden min-h-0 ${
+        <div className={`lg:col-span-5 xl:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden min-h-0 ${
           mobileViewMode === 'list' ? 'flex h-full' : 'hidden lg:flex'
         }`}>
           {/* Header & Search */}
-          <div className="p-4 border-b border-slate-100 space-y-3 bg-slate-50/50">
+          <div className="p-4 border-b border-slate-100 dark:border-slate-800 space-y-3 bg-slate-50/50 dark:bg-slate-900/50">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-emerald-600" />
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>النقاط المرصودة</span>
               </h3>
-              <span className="text-[11px] font-mono text-slate-500 font-bold bg-white px-2 py-0.5 rounded-full border border-slate-200">
+              <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-300 font-bold bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
                 {filteredReports.length} نقطة
               </span>
             </div>
@@ -326,7 +330,7 @@ export function MapView({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="بحث بالحي، الشارع، أو نوع النفايات..."
-                className="w-full pl-3 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 text-slate-800"
+                className="w-full pl-3 pr-8 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
               />
             </div>
 
@@ -334,7 +338,7 @@ export function MapView({
             <select
               value={selectedNeighborhood}
               onChange={(e) => handleNeighborhoodChange(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:ring-2 focus:ring-emerald-500"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-medium focus:ring-2 focus:ring-emerald-500"
             >
               <option value="all">كل أحياء الوادي ({reports.length})</option>
               {NEIGHBORHOODS.map(hood => (
@@ -344,7 +348,7 @@ export function MapView({
           </div>
 
           {/* Scrollable Report List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100 p-2 space-y-1">
+          <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 p-2 space-y-1">
             {filteredReports.map(report => {
               const isSelected = report.id === selectedReportId;
               return (
@@ -358,12 +362,12 @@ export function MapView({
                   }}
                   className={`p-3 rounded-2xl transition-all cursor-pointer space-y-2 border ${
                     isSelected 
-                      ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-400' 
-                      : 'hover:bg-slate-50 border-transparent hover:border-slate-200'
+                      ? 'bg-emerald-50/80 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 ring-1 ring-emerald-400 dark:ring-emerald-600' 
+                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 border-transparent hover:border-slate-200 dark:hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono font-bold text-slate-800 bg-white px-2 py-0.5 rounded border border-slate-200">
+                    <span className="font-mono font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                       {report.id}
                     </span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${STATUS_CONFIG[report.status]?.badgeColor}`}>
@@ -372,21 +376,21 @@ export function MapView({
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 leading-snug line-clamp-1">
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-snug line-clamp-1">
                       {report.title}
                     </h4>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5 flex items-center gap-1">
-                      <span className="font-semibold text-slate-700">{report.neighborhood}</span>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-1">
+                      <span className="font-semibold text-slate-700 dark:text-slate-300">{report.neighborhood}</span>
                       <span>·</span>
                       <span>{report.address}</span>
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 text-[10px] text-slate-400 border-t border-slate-100/60">
-                    <span className="font-medium text-slate-600">
+                  <div className="flex items-center justify-between pt-1 text-[10px] text-slate-400 border-t border-slate-100/60 dark:border-slate-800">
+                    <span className="font-medium text-slate-600 dark:text-slate-300">
                       {WASTE_TYPES_CONFIG[report.wasteType]?.label}
                     </span>
-                    <span className="text-emerald-700 font-bold flex items-center gap-0.5">
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-0.5">
                       عرض في الخريطة
                       <ChevronLeft className="w-3 h-3" />
                     </span>
@@ -396,7 +400,7 @@ export function MapView({
             })}
 
             {filteredReports.length === 0 && (
-              <div className="p-8 text-center text-slate-400 text-xs">
+              <div className="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">
                 لا توجد نقاط مطابقة للبحث أو التصفية الحالية.
               </div>
             )}
@@ -404,7 +408,7 @@ export function MapView({
         </div>
 
         {/* Right Column on Desktop (lg:col-span-7 xl:col-span-8): The Interactive Map */}
-        <div className={`lg:col-span-7 xl:col-span-8 relative w-full h-full min-h-0 rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-white ${
+        <div className={`lg:col-span-7 xl:col-span-8 relative w-full h-full min-h-0 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900 ${
           mobileViewMode === 'map' ? 'block' : 'hidden lg:block'
         }`}>
           
@@ -412,11 +416,11 @@ export function MapView({
           <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
             
             {/* Status Filter Pills (Horizontally scrollable on mobile) */}
-            <div className="pointer-events-auto flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md rounded-2xl shadow-md border border-slate-200/80 text-xs max-w-full min-w-0 overflow-x-auto no-scrollbar">
+            <div className="pointer-events-auto flex items-center gap-1 p-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-700 text-xs max-w-full min-w-0 overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setStatusFilter('all')}
                 className={`min-h-[34px] px-3 rounded-xl font-bold transition-colors whitespace-nowrap text-[11px] ${
-                  statusFilter === 'all' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  statusFilter === 'all' ? 'bg-slate-900 dark:bg-emerald-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 الكل ({reports.length})
@@ -425,7 +429,7 @@ export function MapView({
               <button
                 onClick={() => setStatusFilter('new')}
                 className={`min-h-[34px] px-3 rounded-xl font-bold transition-colors whitespace-nowrap text-[11px] flex items-center gap-1 ${
-                  statusFilter === 'new' ? 'bg-rose-600 text-white shadow-xs' : 'text-rose-700 hover:bg-rose-50'
+                  statusFilter === 'new' ? 'bg-rose-600 text-white shadow-xs' : 'text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60'
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></span>
@@ -435,7 +439,7 @@ export function MapView({
               <button
                 onClick={() => setStatusFilter('in_progress')}
                 className={`min-h-[34px] px-3 rounded-xl font-bold transition-colors whitespace-nowrap text-[11px] flex items-center gap-1 ${
-                  statusFilter === 'in_progress' ? 'bg-amber-600 text-white shadow-xs' : 'text-amber-700 hover:bg-amber-50'
+                  statusFilter === 'in_progress' ? 'bg-amber-600 text-white shadow-xs' : 'text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/60'
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block"></span>
@@ -445,7 +449,7 @@ export function MapView({
               <button
                 onClick={() => setStatusFilter('cleaned')}
                 className={`min-h-[34px] px-3 rounded-xl font-bold transition-colors whitespace-nowrap text-[11px] flex items-center gap-1 ${
-                  statusFilter === 'cleaned' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 hover:bg-emerald-50'
+                  statusFilter === 'cleaned' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60'
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
@@ -458,10 +462,10 @@ export function MapView({
               <button
                 onClick={handleLocateMe}
                 disabled={isLocating}
-                className="min-h-[38px] px-3 bg-white/95 backdrop-blur-md hover:bg-white text-slate-700 rounded-2xl shadow-md border border-slate-200/80 transition-all flex items-center gap-1.5 text-xs font-bold"
+                className="min-h-[38px] px-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-100 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-700 transition-all flex items-center gap-1.5 text-xs font-bold"
                 title="تحديد موقعي الجغرافي الحالي"
               >
-                <Crosshair className={`w-4 h-4 text-emerald-600 ${isLocating ? 'animate-spin' : ''}`} />
+                <Crosshair className={`w-4 h-4 text-emerald-600 dark:text-emerald-400 ${isLocating ? 'animate-spin' : ''}`} />
                 <span className="hidden sm:inline">موقعي الحالي</span>
               </button>
             </div>
@@ -478,14 +482,14 @@ export function MapView({
 
           {/* Bottom Floating Prompt when clicked on map to report */}
           {clickedCoord && (
-            <div className="absolute bottom-3 sm:bottom-5 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-20 sm:w-full sm:max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 p-3 sm:p-3.5 flex items-center justify-between gap-2 sm:gap-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
+            <div className="absolute bottom-3 sm:bottom-5 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-20 sm:w-full sm:max-w-sm bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-3 sm:p-3.5 flex items-center justify-between gap-2 sm:gap-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="truncate">
-                  <p className="text-xs font-bold text-slate-800 truncate">إحداثيات محددة على الخريطة</p>
-                  <p className="text-[10px] text-slate-500 font-mono tabular-nums">
+                  <p className="text-xs font-bold text-slate-800 dark:text-white truncate">إحداثيات محددة على الخريطة</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                     {clickedCoord.lat.toFixed(4)}°, {clickedCoord.lng.toFixed(4)}°
                   </p>
                 </div>
@@ -506,7 +510,7 @@ export function MapView({
                     setClickedCoord(null);
                     if (tempMarkerRef.current) tempMarkerRef.current.remove();
                   }}
-                  className="min-h-[36px] px-2 py-1.5 text-slate-400 hover:text-slate-600 text-xs whitespace-nowrap"
+                  className="min-h-[36px] px-2 py-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs whitespace-nowrap"
                 >
                   إلغاء
                 </button>
@@ -515,17 +519,17 @@ export function MapView({
           )}
 
           {/* Map Status Legend (Bottom right) */}
-          <div className="absolute bottom-3 right-3 z-10 hidden md:flex items-center gap-3 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-xl border border-slate-200/80 shadow-xs text-[11px] text-slate-600">
+          <div className="absolute bottom-3 right-3 z-10 hidden md:flex items-center gap-3 px-3 py-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-xl border border-slate-200/80 dark:border-slate-700 shadow-xs text-[11px] text-slate-600 dark:text-slate-300">
             <span className="flex items-center gap-1.5 font-medium">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
               معلقة
             </span>
-            <span className="text-slate-300">·</span>
+            <span className="text-slate-300 dark:text-slate-600">·</span>
             <span className="flex items-center gap-1.5 font-medium">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
               قيد التدخل
             </span>
-            <span className="text-slate-300">·</span>
+            <span className="text-slate-300 dark:text-slate-600">·</span>
             <span className="flex items-center gap-1.5 font-medium">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
               تم القضاء عليها

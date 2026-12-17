@@ -116,18 +116,18 @@ export function AssociationsSpace({
       </div>
 
       {/* Before & After Interactive Responsive Showcase */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>شاهد الفرق: توثيق التحول (قبل وبعد التدخل)</span>
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               حرّك المؤشر لمقارنة حالة الموقع عند الإبلاغ وحالته بعد حملة النظافة
             </p>
           </div>
-          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-auto">
+          <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 self-start sm:self-auto">
             حي تكسبت القديم · الوادي
           </span>
         </div>
@@ -135,7 +135,7 @@ export function AssociationsSpace({
         {/* Interactive Responsive Slider Container */}
         <div
           dir="ltr"
-          className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-[21/9] rounded-2xl overflow-hidden select-none border border-slate-200 bg-slate-100 shadow-inner"
+          className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-[21/9] rounded-2xl overflow-hidden select-none border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-inner"
         >
           {/* AFTER Image (Bottom layer) */}
           <img 
@@ -192,11 +192,11 @@ export function AssociationsSpace({
       {/* Active Campaigns Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Users className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" />
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Users className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 dark:text-emerald-400" />
             <span>حملات النظافة الميدانية الجارية والقادمة</span>
           </h3>
-          <span className="text-xs text-slate-500 font-mono font-medium">{campaigns.length} مبادرات</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-medium">{campaigns.length} مبادرات</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
@@ -207,11 +207,11 @@ export function AssociationsSpace({
             return (
               <div 
                 key={camp.id}
-                className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"
+                className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow min-w-0"
               >
                 <div>
                   {/* Campaign Image with Responsive Aspect */}
-                  <div className="relative aspect-video bg-slate-100 overflow-hidden">
+                  <div className="relative aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <img 
                       src={camp.coverImage} 
                       alt={camp.title} 
@@ -235,20 +235,20 @@ export function AssociationsSpace({
                   {/* Content */}
                   <div className="p-4 sm:p-5 space-y-3">
                     <div className="space-y-1">
-                      <p className="text-[11px] font-bold text-emerald-700">
+                      <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
                         {camp.associationName}
                       </p>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
                         {camp.title}
                       </h4>
                     </div>
 
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
                       {camp.description}
                     </p>
 
                     {/* Logistics */}
-                    <div className="pt-1 flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500">
+                    <div className="pt-1 flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-slate-400" />
                         {camp.targetDate}
@@ -261,14 +261,14 @@ export function AssociationsSpace({
                     </div>
 
                     {/* Volunteer Progress Bar */}
-                    <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                    <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-slate-500">المتطوعون:</span>
-                        <span className="font-bold text-slate-900 font-mono">
+                        <span className="text-slate-500 dark:text-slate-400">المتطوعون:</span>
+                        <span className="font-bold text-slate-900 dark:text-white font-mono tabular-nums">
                           {camp.volunteersRegistered} / {camp.volunteersNeeded}
                         </span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                         <div 
                           className="h-full bg-emerald-500 rounded-full transition-all duration-300"
                           style={{ width: `${progressPercent}%` }}
@@ -280,7 +280,7 @@ export function AssociationsSpace({
                     {camp.toolsProvided.length > 0 && (
                       <div className="pt-1 flex flex-wrap gap-1">
                         {camp.toolsProvided.map((tool, idx) => (
-                          <span key={idx} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                          <span key={idx} className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded">
                             {tool}
                           </span>
                         ))}
@@ -294,7 +294,7 @@ export function AssociationsSpace({
                   {isCompleted ? (
                     <button
                       disabled
-                      className="w-full min-h-[42px] rounded-xl bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed"
+                      className="w-full min-h-[42px] rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 text-xs font-bold cursor-not-allowed"
                     >
                       اكتملت الحملة بنجاح
                     </button>
@@ -318,22 +318,22 @@ export function AssociationsSpace({
       {selectedCampaignToJoin && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <div 
-            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             dir="rtl"
           >
-            <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div className="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-bold">
                   🤝
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">تسجيل التطوع في الحملة</h3>
-                  <p className="text-[11px] text-slate-500 truncate max-w-[200px] sm:max-w-xs">{selectedCampaignToJoin.title}</p>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">تسجيل التطوع في الحملة</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[200px] sm:max-w-xs">{selectedCampaignToJoin.title}</p>
                 </div>
               </div>
               <button 
                 onClick={() => setSelectedCampaignToJoin(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl"
+                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -341,18 +341,18 @@ export function AssociationsSpace({
 
             {volunteerSuccess ? (
               <div className="p-6 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
                   <FileCheck2 className="w-6 h-6" />
                 </div>
-                <h4 className="text-base font-bold text-slate-900">مرحباً بك في فريق المتطوعين!</h4>
-                <p className="text-xs text-slate-600">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white">مرحباً بك في فريق المتطوعين!</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300">
                   تم تسجيل اسمك ورقم هاتفك بنجاح، وستتواصل معك الجمعية المنظمة للتنسيق وتزويدك بالعتاد اللازم.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleJoinSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     الاسم واللقب *
                   </label>
                   <input
@@ -361,12 +361,12 @@ export function AssociationsSpace({
                     value={volunteerName}
                     onChange={(e) => setVolunteerName(e.target.value)}
                     placeholder="مثال: يحيى سوفي"
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     رقم الهاتف للتواصل *
                   </label>
                   <input
@@ -375,11 +375,11 @@ export function AssociationsSpace({
                     value={volunteerPhone}
                     onChange={(e) => setVolunteerPhone(e.target.value)}
                     placeholder="06XX XX XX XX"
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
-                <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[11px] text-emerald-900 space-y-1">
+                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/60 rounded-xl border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-900 dark:text-emerald-200 space-y-1">
                   <p className="font-bold">المستلزمات المقدمة من الجمعية:</p>
                   <p>{selectedCampaignToJoin.toolsProvided.join(' · ')}</p>
                 </div>
@@ -402,22 +402,22 @@ export function AssociationsSpace({
       {isCreatingCampaign && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <div 
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             dir="rtl"
           >
-            <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div className="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 flex items-center justify-center font-bold">
                   🌱
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">إطلاق مبادرة أو حملة تنظيف</h3>
-                  <p className="text-[11px] text-slate-500">مدينة الوادي · المبادرات البيئية التشاركية</p>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">إطلاق مبادرة أو حملة تنظيف</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">مدينة الوادي · المبادرات البيئية التشاركية</p>
                 </div>
               </div>
               <button 
                 onClick={() => setIsCreatingCampaign(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl"
+                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -425,7 +425,7 @@ export function AssociationsSpace({
 
             <form onSubmit={handleCreateSubmit} className="p-5 sm:p-6 space-y-3.5 overflow-y-auto flex-1">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   عنوان المبادرة / الحملة *
                 </label>
                 <input
@@ -434,13 +434,13 @@ export function AssociationsSpace({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="مثال: حملة تنظيف محيط ساحة النصر وغرس نخيل الزينة"
-                  className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500"
+                  className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     اسم الجمعية أو الفوج الكشفي *
                   </label>
                   <input
@@ -449,18 +449,18 @@ export function AssociationsSpace({
                     value={newAssoc}
                     onChange={(e) => setNewAssoc(e.target.value)}
                     placeholder="جمعية أصدقاء البيئة بالوادي"
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     الحي المستهدف *
                   </label>
                   <select
                     value={newHood}
                     onChange={(e) => setNewHood(e.target.value)}
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white font-medium"
                   >
                     {NEIGHBORHOODS.map(hood => (
                       <option key={hood} value={hood}>{hood}</option>
@@ -471,7 +471,7 @@ export function AssociationsSpace({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     تاريخ الحملة *
                   </label>
                   <input
@@ -479,12 +479,12 @@ export function AssociationsSpace({
                     required
                     value={newDate}
                     onChange={(e) => setNewDate(e.target.value)}
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     توقيت الانطلاق
                   </label>
                   <input
@@ -492,12 +492,12 @@ export function AssociationsSpace({
                     value={newTime}
                     onChange={(e) => setNewTime(e.target.value)}
                     placeholder="08:00 صباحاً"
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     العدد المستهدف
                   </label>
                   <input
@@ -506,13 +506,13 @@ export function AssociationsSpace({
                     onChange={(e) => setNewVolunteersNeeded(Number(e.target.value))}
                     min={5}
                     max={200}
-                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800"
+                    className="w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   أهداف وبرنامج الحملة
                 </label>
                 <textarea
@@ -520,7 +520,7 @@ export function AssociationsSpace({
                   onChange={(e) => setNewDesc(e.target.value)}
                   rows={2}
                   placeholder="وصف لنقطة التجمع، الأدوات المتوفرة، والهدف من الحملة..."
-                  className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 resize-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white resize-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -528,7 +528,7 @@ export function AssociationsSpace({
                 <button
                   type="button"
                   onClick={() => setIsCreatingCampaign(false)}
-                  className="min-h-[40px] px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="min-h-[40px] px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl"
                 >
                   إلغاء
                 </button>

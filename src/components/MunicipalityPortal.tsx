@@ -208,39 +208,39 @@ export function MunicipalityPortal({
 
       {/* Quick Responsive Status Counters */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
-        <div className="p-3.5 sm:p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-bold text-slate-500">إجمالي البلاغات</p>
-          <p className="text-xl sm:text-2xl font-mono font-extrabold text-slate-900 mt-1">{reports.length}</p>
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">إجمالي البلاغات</p>
+          <p className="text-xl sm:text-2xl font-mono font-extrabold text-slate-900 dark:text-white mt-1">{reports.length}</p>
         </div>
 
-        <div className="p-3.5 sm:p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-bold text-rose-600">جديد (قيد التدقيق)</p>
-          <p className="text-xl sm:text-2xl font-mono font-extrabold text-rose-600 mt-1">{newCount}</p>
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-bold text-rose-600 dark:text-rose-400">جديد (قيد التدقيق)</p>
+          <p className="text-xl sm:text-2xl font-mono font-extrabold text-rose-600 dark:text-rose-400 mt-1">{newCount}</p>
         </div>
 
-        <div className="p-3.5 sm:p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-bold text-amber-600">قيد التدخل الميداني</p>
-          <p className="text-xl sm:text-2xl font-mono font-extrabold text-amber-600 mt-1">{inProgressCount}</p>
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-bold text-amber-600 dark:text-amber-400">قيد التدخل الميداني</p>
+          <p className="text-xl sm:text-2xl font-mono font-extrabold text-amber-600 dark:text-amber-400 mt-1">{inProgressCount}</p>
         </div>
 
-        <div className="p-3.5 sm:p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-bold text-emerald-600">تم القضاء عليها</p>
-          <p className="text-xl sm:text-2xl font-mono font-extrabold text-emerald-600 mt-1">{cleanedCount}</p>
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <p className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">تم القضاء عليها</p>
+          <p className="text-xl sm:text-2xl font-mono font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">{cleanedCount}</p>
         </div>
       </div>
 
       {/* Filter and Search Bar (Fully Responsive Grid) */}
-      <div className="p-3.5 sm:p-4 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 max-w-3xl">
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="بحث بالرقم أو الحي..."
-              className="w-full min-h-[40px] pl-3 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500"
+              className="w-full min-h-[40px] pl-3 pr-8 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
             />
           </div>
 
@@ -248,7 +248,7 @@ export function MunicipalityPortal({
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="w-full min-h-[40px] px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-medium"
+            className="w-full min-h-[40px] px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-medium"
           >
             <option value="all">كل الحالات ({reports.length})</option>
             <option value="new">جديد (قيد التدقيق)</option>
@@ -261,7 +261,7 @@ export function MunicipalityPortal({
           <select
             value={filterHood}
             onChange={(e) => setFilterHood(e.target.value)}
-            className="w-full min-h-[40px] px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-medium"
+            className="w-full min-h-[40px] px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 font-medium"
           >
             <option value="all">كل أحياء الوادي</option>
             {NEIGHBORHOODS.map(h => (
@@ -270,8 +270,8 @@ export function MunicipalityPortal({
           </select>
         </div>
 
-        <div className="text-xs text-slate-500 font-medium text-left md:text-right shrink-0">
-          المعروض: <strong>{filtered.length}</strong> من إجمالي <strong>{reports.length}</strong>
+        <div className="text-xs text-slate-500 dark:text-slate-400 font-medium text-left md:text-right shrink-0">
+          المعروض: <strong className="text-slate-800 dark:text-slate-200">{filtered.length}</strong> من إجمالي <strong className="text-slate-800 dark:text-slate-200">{reports.length}</strong>
         </div>
       </div>
 
@@ -282,10 +282,10 @@ export function MunicipalityPortal({
         {filtered.map(report => (
           <div 
             key={report.id}
-            className="p-4 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3"
+            className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono font-bold text-xs bg-slate-100 text-slate-800 px-2 py-0.5 rounded">
+              <span className="font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-2 py-0.5 rounded">
                 {report.id}
               </span>
               <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${STATUS_CONFIG[report.status]?.badgeColor}`}>
@@ -294,23 +294,23 @@ export function MunicipalityPortal({
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-slate-900 leading-snug">{report.title}</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
-                <MapPin className="w-3 h-3 text-emerald-600" />
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-snug">{report.title}</h4>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
+                <MapPin className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 <span>{report.neighborhood} · {report.address}</span>
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-[11px] p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+            <div className="grid grid-cols-2 gap-2 text-[11px] p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-100 dark:border-slate-800">
               <div>
-                <span className="text-slate-400 block text-[10px]">نوع النفايات:</span>
-                <span className="font-semibold text-slate-800 truncate block">
+                <span className="text-slate-400 dark:text-slate-500 block text-[10px]">نوع النفايات:</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate block">
                   {WASTE_TYPES_CONFIG[report.wasteType]?.label}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px]">الفريق المكلف:</span>
-                <span className="font-semibold text-slate-800 truncate block">
+                <span className="text-slate-400 dark:text-slate-500 block text-[10px]">الفريق المكلف:</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate block">
                   {report.assignedTeam || 'بانتظار التعيين'}
                 </span>
               </div>
@@ -320,7 +320,7 @@ export function MunicipalityPortal({
             <div className="flex items-center gap-2 pt-1">
               <button
                 onClick={() => onViewReportDetails(report)}
-                className="flex-1 min-h-[40px] px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 min-h-[40px] px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>معاينة</span>
@@ -337,17 +337,17 @@ export function MunicipalityPortal({
         ))}
 
         {filtered.length === 0 && (
-          <div className="md:col-span-2 p-8 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs">
+          <div className="md:col-span-2 p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs">
             لا توجد بلاغات مطابقة لخيارات البحث المحددة.
           </div>
         )}
       </div>
 
       {/* 2. Desktop Table (>= lg) */}
-      <div className="hidden lg:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="hidden lg:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+            <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
                 <th className="p-3.5">الرقم</th>
                 <th className="p-3.5">الموقع والحي</th>
@@ -358,24 +358,24 @@ export function MunicipalityPortal({
                 <th className="p-3.5 text-center">الإجراءات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map(report => (
-                <tr key={report.id} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="p-3.5 font-mono font-bold text-slate-800">
+                <tr key={report.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                  <td className="p-3.5 font-mono font-bold text-slate-800 dark:text-slate-200">
                     {report.id}
                   </td>
 
                   <td className="p-3.5">
-                    <p className="font-bold text-slate-900">{report.neighborhood}</p>
-                    <p className="text-[11px] text-slate-500 truncate max-w-[200px]">{report.address}</p>
+                    <p className="font-bold text-slate-900 dark:text-white">{report.neighborhood}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[200px]">{report.address}</p>
                   </td>
 
                   <td className="p-3.5">
-                    <p className="font-semibold text-slate-800 flex items-center gap-1">
+                    <p className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                       <span>{WASTE_TYPES_CONFIG[report.wasteType]?.icon}</span>
                       <span>{WASTE_TYPES_CONFIG[report.wasteType]?.label}</span>
                     </p>
-                    <span className="text-[10px] text-rose-600 font-bold">
+                    <span className="text-[10px] text-rose-600 dark:text-rose-400 font-bold">
                       {report.severity === 'critical' ? 'أولوية قصوى' : report.severity === 'high' ? 'أولوية عاجلة' : 'عادي'}
                     </span>
                   </td>
@@ -388,16 +388,16 @@ export function MunicipalityPortal({
 
                   <td className="p-3.5">
                     {report.assignedTeam ? (
-                      <div className="flex items-center gap-1 text-[11px] font-medium text-slate-700">
-                        <Truck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <div className="flex items-center gap-1 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                        <Truck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span className="truncate max-w-[170px]">{report.assignedTeam}</span>
                       </div>
                     ) : (
-                      <span className="text-slate-400 text-[11px]">لم يُعيّن بعد</span>
+                      <span className="text-slate-400 dark:text-slate-500 text-[11px]">لم يُعيّن بعد</span>
                     )}
                   </td>
 
-                  <td className="p-3.5 text-slate-500 text-[11px] font-mono whitespace-nowrap">
+                  <td className="p-3.5 text-slate-500 dark:text-slate-400 text-[11px] font-mono whitespace-nowrap">
                     {new Date(report.createdAt).toLocaleDateString('ar-DZ')}
                   </td>
 
@@ -405,14 +405,14 @@ export function MunicipalityPortal({
                     <div className="flex items-center justify-center gap-1.5">
                       <button
                         onClick={() => onViewReportDetails(report)}
-                        className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                        className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                         title="معاينة البلاغ والصور"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleStartEdit(report)}
-                        className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-xl font-bold text-xs flex items-center gap-1 transition-colors"
+                        className="px-2.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-800 dark:text-emerald-300 rounded-xl font-bold text-xs flex items-center gap-1 transition-colors"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>تحديث</span>
@@ -424,7 +424,7 @@ export function MunicipalityPortal({
 
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-400">
+                  <td colSpan={7} className="p-8 text-center text-slate-400 dark:text-slate-500">
                     لا توجد بلاغات تطابق معايير التصفية المحددة.
                   </td>
                 </tr>
@@ -438,25 +438,25 @@ export function MunicipalityPortal({
       {editingReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <div 
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden my-auto max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
             dir="rtl"
           >
-            <div className="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div className="px-5 sm:px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     تحديث مسار التدخل: {editingReport.id}
                   </h3>
-                  <p className="text-[11px] text-slate-500 truncate max-w-[200px] sm:max-w-xs">{editingReport.neighborhood} · {editingReport.address}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[200px] sm:max-w-xs">{editingReport.neighborhood} · {editingReport.address}</p>
                 </div>
               </div>
 
               <button 
                 onClick={() => setEditingReport(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl"
+                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -466,7 +466,7 @@ export function MunicipalityPortal({
               
               {/* New Status */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                   تعديل حالة التدخل *
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -474,7 +474,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setNewStatus('in_progress')}
                     className={`min-h-[42px] py-2 px-3 text-xs rounded-xl border text-right transition-all flex items-center gap-2 ${
-                      newStatus === 'in_progress' ? 'bg-amber-50 border-amber-500 text-amber-900 font-bold' : 'border-slate-200'
+                      newStatus === 'in_progress'
+                        ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-500 dark:border-amber-600 text-amber-900 dark:text-amber-300 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
@@ -485,7 +487,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setNewStatus('cleaned')}
                     className={`min-h-[42px] py-2 px-3 text-xs rounded-xl border text-right transition-all flex items-center gap-2 ${
-                      newStatus === 'cleaned' ? 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold' : 'border-slate-200'
+                      newStatus === 'cleaned'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 dark:border-emerald-600 text-emerald-900 dark:text-emerald-300 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
@@ -496,7 +500,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setNewStatus('assigned')}
                     className={`min-h-[42px] py-2 px-3 text-xs rounded-xl border text-right transition-all flex items-center gap-2 ${
-                      newStatus === 'assigned' ? 'bg-sky-50 border-sky-500 text-sky-900 font-bold' : 'border-slate-200'
+                      newStatus === 'assigned'
+                        ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 dark:border-sky-600 text-sky-900 dark:text-sky-300 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     <span className="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
@@ -507,7 +513,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setNewStatus('rejected')}
                     className={`min-h-[42px] py-2 px-3 text-xs rounded-xl border text-right transition-all flex items-center gap-2 ${
-                      newStatus === 'rejected' ? 'bg-slate-100 border-slate-400 text-slate-800 font-bold' : 'border-slate-200'
+                      newStatus === 'rejected'
+                        ? 'bg-slate-100 dark:bg-slate-800 border-slate-400 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     <span className="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
@@ -518,13 +526,13 @@ export function MunicipalityPortal({
 
               {/* Assign Team / Equipment */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   تعيين شاحنة أو فرقة التدخل
                 </label>
                 <select
                   value={assignedTeam}
                   onChange={(e) => setAssignedTeam(e.target.value)}
-                  className="w-full min-h-[40px] px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium"
+                  className="w-full min-h-[40px] px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100 font-medium"
                 >
                   {MUNICIPAL_TEAMS.map(team => (
                     <option key={team} value={team}>{team}</option>
@@ -534,7 +542,7 @@ export function MunicipalityPortal({
 
               {/* Priority */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   درجة الأولوية البلدية
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -542,7 +550,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setPriority('normal')}
                     className={`min-h-[38px] py-1.5 px-3 text-xs rounded-xl border text-center transition-colors ${
-                      priority === 'normal' ? 'bg-slate-800 text-white font-bold' : 'border-slate-200'
+                      priority === 'normal'
+                        ? 'bg-slate-800 dark:bg-slate-700 text-white border-slate-800 dark:border-slate-600 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     عادية
@@ -551,7 +561,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setPriority('high')}
                     className={`min-h-[38px] py-1.5 px-3 text-xs rounded-xl border text-center transition-colors ${
-                      priority === 'high' ? 'bg-amber-600 text-white font-bold' : 'border-slate-200'
+                      priority === 'high'
+                        ? 'bg-amber-600 text-white border-amber-600 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     عاجلة
@@ -560,7 +572,9 @@ export function MunicipalityPortal({
                     type="button"
                     onClick={() => setPriority('urgent')}
                     className={`min-h-[38px] py-1.5 px-3 text-xs rounded-xl border text-center transition-colors ${
-                      priority === 'urgent' ? 'bg-rose-600 text-white font-bold' : 'border-slate-200'
+                      priority === 'urgent'
+                        ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     قصوى
@@ -570,9 +584,9 @@ export function MunicipalityPortal({
 
               {/* Field evidence: before and after intervention photos */}
               {(newStatus === 'in_progress' || newStatus === 'cleaned') && (
-                <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
-                    <Camera className="w-4 h-4 text-emerald-600" />
+                <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800 space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-300">
+                    <Camera className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>توثيق التدخل من طرف رئيس الفرقة:</span>
                   </div>
 
@@ -594,7 +608,7 @@ export function MunicipalityPortal({
                   <input ref={afterInputRef} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="hidden" onChange={event => handleEvidenceFile(event, 'after')} />
 
                   <div>
-                    <label className="block text-[11px] font-bold text-emerald-800 mb-1">
+                    <label className="block text-[11px] font-bold text-emerald-800 dark:text-emerald-300 mb-1">
                       محضر التدخل الميداني
                     </label>
                     <textarea
@@ -602,11 +616,11 @@ export function MunicipalityPortal({
                       onChange={(e) => setCleanNotes(e.target.value)}
                       placeholder="مثال: تم إرسال شاحنة الدك وجرافة البلدية، ورفع 3 أطنان من الردم والقمامة وكنس المكان بالكامل."
                       rows={2}
-                      className="w-full px-3 py-2 text-xs bg-white border border-emerald-300 rounded-xl resize-none text-slate-800"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-800 rounded-xl resize-none text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
-                  {evidenceError && <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] text-rose-800" role="alert">{evidenceError}</div>}
+                  {evidenceError && <div className="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/60 px-3 py-2 text-[11px] text-rose-800 dark:text-rose-300" role="alert">{evidenceError}</div>}
                 </div>
               )}
 
@@ -615,7 +629,7 @@ export function MunicipalityPortal({
                 <button
                   type="button"
                   onClick={() => setEditingReport(null)}
-                  className="min-h-[40px] px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="min-h-[40px] px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl"
                 >
                   إلغاء
                 </button>
@@ -649,8 +663,8 @@ function EvidencePicker({
   required?: boolean;
 }) {
   return (
-    <button type="button" onClick={onClick} className="relative overflow-hidden min-h-[116px] rounded-xl border border-emerald-200 bg-white text-right hover:border-emerald-500 transition-colors">
-      {value ? <img src={value} alt={label} className="absolute inset-0 w-full h-full object-cover" /> : <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-emerald-700"><Camera className="w-6 h-6" /><span className="text-[11px] font-bold">التقاط أو اختيار صورة</span></div>}
+    <button type="button" onClick={onClick} className="relative overflow-hidden min-h-[116px] rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-800 text-right hover:border-emerald-500 transition-colors">
+      {value ? <img src={value} alt={label} className="absolute inset-0 w-full h-full object-cover" /> : <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-emerald-700 dark:text-emerald-400"><Camera className="w-6 h-6" /><span className="text-[11px] font-bold">التقاط أو اختيار صورة</span></div>}
       <span className="absolute bottom-0 inset-x-0 bg-slate-950/75 px-2 py-1.5 text-[10px] font-bold text-white">{label}{required ? ' *' : ''}</span>
     </button>
   );

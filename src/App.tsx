@@ -91,7 +91,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 overflow-x-hidden" dir="rtl">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden transition-colors duration-200" dir="rtl">
       <DemoBanner
         onResetData={handleResetData}
         onOpenSupabaseModal={() => setIsSupabaseModalOpen(true)}
@@ -123,10 +123,10 @@ export default function App() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h1 className="text-xl font-extrabold text-slate-900">
+                <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
                   خريطة النقاط السوداء الحية - مدينة الوادي
                 </h1>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   انقر على أي نقطة لمعاينتها أو حدد موقعاً جديداً على الخريطة للتبليغ الفوري عنه
                 </p>
               </div>

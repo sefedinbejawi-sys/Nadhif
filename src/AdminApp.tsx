@@ -19,6 +19,7 @@ import {
 import { MunicipalityPortal } from './components/MunicipalityPortal';
 import { ReportDetailModal } from './components/ReportDetailModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { ThemeToggleButton } from './components/ThemeToggleButton';
 import type { WasteReport } from './types';
 import { loadReports, resetMockData, saveReports } from './data/mockData';
 
@@ -101,19 +102,22 @@ export default function AdminApp() {
   if (!isAuthenticated) {
     return (
       <div
-        className="min-h-screen bg-slate-100 text-slate-800 flex flex-col justify-center items-center p-4 sm:p-6 overflow-x-hidden"
+        className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 overflow-x-hidden transition-colors duration-200"
         dir="rtl"
       >
-        <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
+        <div className="w-full max-w-md flex justify-end mb-3">
+          <ThemeToggleButton variant="header" showLabel />
+        </div>
+        <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-col items-center text-center space-y-3">
             <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
               <ShieldCheck className="w-7 h-7" />
             </div>
             <div className="space-y-1">
-              <h1 className="text-lg sm:text-xl font-extrabold text-slate-950">
+              <h1 className="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">
                 بوابة إدارة النظافة · الوادي
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 مساحة مخصصة لمصلحة النظافة والتطهير لبلدية الوادي
               </p>
             </div>
@@ -123,12 +127,12 @@ export default function AdminApp() {
             <div>
               <label
                 htmlFor="admin-username"
-                className="block text-xs font-bold text-slate-700 mb-1.5"
+                className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5"
               >
                 اسم المستخدم
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="admin-username"
                   type="text"
@@ -137,7 +141,7 @@ export default function AdminApp() {
                   value={username}
                   onChange={e => setUsername(e.target.value)}
                   placeholder="أدخل اسم المستخدم"
-                  className="w-full min-h-[44px] pr-10 pl-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+                  className="w-full min-h-[44px] pr-10 pl-3 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
             </div>
@@ -145,12 +149,12 @@ export default function AdminApp() {
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-bold text-slate-700 mb-1.5"
+                className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5"
               >
                 كلمة السر
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="admin-password"
                   type={showPassword ? 'text' : 'password'}
@@ -159,12 +163,12 @@ export default function AdminApp() {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="أدخل كلمة السر"
-                  className="w-full min-h-[44px] pr-10 pl-11 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+                  className="w-full min-h-[44px] pr-10 pl-11 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(prev => !prev)}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 rounded-lg"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg"
                   aria-label={showPassword ? 'إخفاء كلمة السر' : 'إظهار كلمة السر'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -175,7 +179,7 @@ export default function AdminApp() {
             {authError && (
               <div
                 role="alert"
-                className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2"
+                className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-medium flex items-center gap-2"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{authError}</span>
@@ -190,10 +194,10 @@ export default function AdminApp() {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-center">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center">
             <a
               href="/"
-              className="min-h-[40px] px-3 py-2 text-xs font-bold text-slate-600 hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
+              className="min-h-[40px] px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 flex items-center gap-1.5 transition-colors"
             >
               <ArrowRight className="w-4 h-4" />
               <span>العودة إلى واجهة المواطنين</span>
@@ -212,7 +216,7 @@ export default function AdminApp() {
   const cleanedCount = reports.filter(report => report.status === 'cleaned').length;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 overflow-x-hidden" dir="rtl">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 overflow-x-hidden transition-colors duration-200" dir="rtl">
       <header className="sticky top-0 z-30 bg-slate-950 text-white border-b border-white/10">
         <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -226,6 +230,7 @@ export default function AdminApp() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
+            <ThemeToggleButton variant="darkHeader" />
             <button
               type="button"
               onClick={handleReset}
@@ -268,21 +273,21 @@ export default function AdminApp() {
       <main className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-bold text-emerald-700 mb-1">لوحة التشغيل اليومية (نسخة عرض)</p>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-950 text-balance">
+            <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">لوحة التشغيل اليومية (نسخة عرض)</p>
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-950 dark:text-white text-balance">
               إدارة البلاغات والتدخلات
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 max-w-2xl">
               متابعة دورة البلاغ من الاستقبال إلى الإغلاق باستخدام البيانات الافتراضية المحفوظة محلياً.
             </p>
           </div>
-          <div className="text-xs text-slate-500 bg-white border border-slate-200 rounded-xl px-3 py-2 self-start lg:self-auto font-mono tabular-nums whitespace-nowrap">
+          <div className="text-xs text-slate-500 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 self-start lg:self-auto font-mono tabular-nums whitespace-nowrap">
             آخر تحديث: {new Date().toLocaleTimeString('ar-DZ')}
           </div>
         </div>
 
         {notice && (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-800">
+          <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3 text-xs sm:text-sm text-emerald-800 dark:text-emerald-200">
             {notice}
           </div>
         )}
@@ -294,7 +299,7 @@ export default function AdminApp() {
           <Metric icon={<Users className="w-4 h-4 sm:w-5 sm:h-5" />} label="تمت معالجتها" value={cleanedCount} tone="emerald" />
         </div>
 
-        <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-3 sm:p-5 lg:p-6">
+        <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-3 sm:p-5 lg:p-6">
           <MunicipalityPortal
             reports={reports}
             onUpdateReport={handleUpdate}
@@ -331,18 +336,18 @@ function Metric({
   tone: 'slate' | 'rose' | 'amber' | 'emerald';
 }) {
   const colors = {
-    slate: 'text-slate-700 bg-slate-100',
-    rose: 'text-rose-700 bg-rose-100',
-    amber: 'text-amber-700 bg-amber-100',
-    emerald: 'text-emerald-700 bg-emerald-100',
+    slate: 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800',
+    rose: 'text-rose-700 dark:text-rose-400 bg-rose-100 dark:bg-rose-950/70',
+    amber: 'text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/70',
+    emerald: 'text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/70',
   };
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs min-w-0">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-xs min-w-0">
       <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center ${colors[tone]}`}>
         {icon}
       </div>
-      <p className="text-[11px] sm:text-xs text-slate-500 mt-2.5 truncate">{label}</p>
-      <p className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-slate-950 mt-0.5">
+      <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2.5 truncate">{label}</p>
+      <p className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-slate-950 dark:text-white mt-0.5">
         {value}
       </p>
     </div>

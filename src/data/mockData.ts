@@ -29,20 +29,20 @@ export const NEIGHBORHOODS = [
 ];
 
 export const WASTE_TYPES_CONFIG: Record<string, { label: string; icon: string; color: string }> = {
-  household: { label: 'نفايات منزلية متراكمة', icon: '🗑️', color: 'text-amber-700 bg-amber-50 border-amber-200' },
-  construction: { label: 'ردم ومخلفات بناء', icon: '🧱', color: 'text-stone-700 bg-stone-50 border-stone-200' },
-  plastic: { label: 'أكياس وبلاستيك متطاير', icon: '🥤', color: 'text-blue-700 bg-blue-50 border-blue-200' },
-  bulky: { label: 'نفايات صلبة وأثاث قديم', icon: '🛋️', color: 'text-purple-700 bg-purple-50 border-purple-200' },
-  palm_waste: { label: 'مخلفات نخيل وزراعة واحات', icon: '🌴', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
-  hazardous: { label: 'نفايات خطرة / بطاريات / طبية', icon: '⚠️', color: 'text-rose-700 bg-rose-50 border-rose-200' },
+  household: { label: 'نفايات منزلية متراكمة', icon: '🗑️', color: 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950/60 dark:border-amber-800/60' },
+  construction: { label: 'ردم ومخلفات بناء', icon: '🧱', color: 'text-stone-700 bg-stone-50 border-stone-200 dark:text-stone-300 dark:bg-stone-900/60 dark:border-stone-700' },
+  plastic: { label: 'أكياس وبلاستيك متطاير', icon: '🥤', color: 'text-blue-700 bg-blue-50 border-blue-200 dark:text-blue-300 dark:bg-blue-950/60 dark:border-blue-800/60' },
+  bulky: { label: 'نفايات صلبة وأثاث قديم', icon: '🛋️', color: 'text-purple-700 bg-purple-50 border-purple-200 dark:text-purple-300 dark:bg-purple-950/60 dark:border-purple-800/60' },
+  palm_waste: { label: 'مخلفات نخيل وزراعة واحات', icon: '🌴', color: 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/60 dark:border-emerald-800/60' },
+  hazardous: { label: 'نفايات خطرة / بطاريات / طبية', icon: '⚠️', color: 'text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-950/60 dark:border-rose-800/60' },
 };
 
 export const STATUS_CONFIG: Record<string, { label: string; dotColor: string; badgeColor: string }> = {
-  new: { label: 'بلاغ جديد (قيد التدقيق)', dotColor: 'bg-rose-500', badgeColor: 'text-rose-700 bg-rose-50 border-rose-200' },
-  assigned: { label: 'تم تعيين الفريق', dotColor: 'bg-amber-500', badgeColor: 'text-amber-700 bg-amber-50 border-amber-200' },
-  in_progress: { label: 'التدخل جاري ميدانيًا', dotColor: 'bg-sky-500', badgeColor: 'text-sky-700 bg-sky-50 border-sky-200' },
-  cleaned: { label: 'تم القضاء على النقطة', dotColor: 'bg-emerald-500', badgeColor: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
-  rejected: { label: 'ملغى / غير مطابق', dotColor: 'bg-slate-400', badgeColor: 'text-slate-600 bg-slate-100 border-slate-200' },
+  new: { label: 'بلاغ جديد (قيد التدقيق)', dotColor: 'bg-rose-500', badgeColor: 'text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-950/60 dark:border-rose-800/60' },
+  assigned: { label: 'تم تعيين الفريق', dotColor: 'bg-amber-500', badgeColor: 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950/60 dark:border-amber-800/60' },
+  in_progress: { label: 'التدخل جاري ميدانيًا', dotColor: 'bg-sky-500', badgeColor: 'text-sky-700 bg-sky-50 border-sky-200 dark:text-sky-300 dark:bg-sky-950/60 dark:border-sky-800/60' },
+  cleaned: { label: 'تم القضاء على النقطة', dotColor: 'bg-emerald-500', badgeColor: 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/60 dark:border-emerald-800/60' },
+  rejected: { label: 'ملغى / غير مطابق', dotColor: 'bg-slate-400', badgeColor: 'text-slate-600 bg-slate-100 border-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:border-slate-700' },
 };
 
 export const INITIAL_REPORTS: WasteReport[] = [
